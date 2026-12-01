@@ -50,6 +50,8 @@ qorx index .
 
 Restart your AI tool and ask it something about your code, like "where is this error coming from?". It can now ask Qorx for the lines instead of reading whole files.
 
+**Claude Desktop:** download [qorx-1.0.7.mcpb](https://github.com/bbrainfuckk/qorx/releases/download/v1.0.7/qorx-1.0.7.mcpb) and open it to install Qorx in one click (Windows x64, macOS on Apple silicon, Linux x64).
+
 ## Rather not use the terminal?
 
 **Qorx Void** is the Windows app. It sets everything up for you, keeps your project map current as you work, and shares notes and skills between your AI tools. 1-day free trial, then $15 a month plus tax.
