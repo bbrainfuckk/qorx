@@ -6,6 +6,8 @@
 
 <p align="center"><b>your AI doesn't need to read the whole file.<br>qorx finds the right lines first.</b></p>
 
+<p align="center"><a href="https://glama.ai/mcp/servers/bbrainfuckk/qorx"><img src="https://glama.ai/mcp/servers/bbrainfuckk/qorx/badges/score.svg" alt="bbrainfuckk/qorx MCP server"></a></p>
+
 i kept hitting my limit on Claude Code and Codex. i'd paste one error and it would read the whole file again, when the answer was 3 lines.
 
 so i built qorx. it maps your project on your PC and hands your AI the lines that answer the question, with the file name and line number so you can open them and check.
