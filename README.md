@@ -54,9 +54,11 @@ Restart your AI tool and ask it something about your code, like "where is this e
 
 **Claude Desktop:** download [qorx-1.0.7.mcpb](https://github.com/bbrainfuckk/qorx/releases/download/v1.0.7/qorx-1.0.7.mcpb) and open it to install Qorx in one click (Windows x64, macOS on Apple silicon, Linux x64).
 
+**Post-quantum signed:** `qorx security attest` signs a record of your project index with Ed25519 and ML-DSA-65, the post-quantum signature standard NIST published as [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final). `qorx security verify` checks both signatures, so a changed record is caught. Signatures prove nothing was changed; they do not encrypt your files. [Details](https://qorx.idra-ai.com/security#post-quantum).
+
 ## Rather not use the terminal?
 
-**Qorx Void** is the Windows app. It sets everything up for you, keeps your project map current as you work, and shares notes and skills between your AI tools. 1-day free trial, then $15 a month plus tax.
+**Qorx Void** is the Windows app. It sets everything up for you, keeps your project map current as you work, and shares notes and skills between your AI tools. 1-day free trial, then $5 a month, $30 a year, or $50 once for life, plus tax.
 
 <a href="https://apps.microsoft.com/detail/9NDC66CH9VL8?mode=direct&cid=qorx_github_readme">
   <picture>
@@ -339,7 +341,7 @@ source lines when needed.
 - **Shared skills:** a skill folder added to one AI tool is copied to the others on your PC. Qorx marks its copies and never changes your own skills; edit a copy and it becomes yours.
 - **A simpler window:** whether Qorx is working, your projects and your saved notes.
 
-Free 24-hour trial, then $15 a month plus tax. Watch the [three-minute film](https://youtu.be/FZGEr7GXuTI).
+Free 24-hour trial, then $5 a month, $30 a year, or $50 once for life, plus tax. Watch the [three-minute film](https://youtu.be/FZGEr7GXuTI).
 
 The public handbook documents:
 
