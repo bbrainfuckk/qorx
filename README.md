@@ -34,6 +34,8 @@ sudo mkdir -p /usr/local/bin && sudo mv /tmp/qorx /usr/local/bin/
 
 On an Intel Mac use `macos-x64` instead of `macos-arm64`. On **Linux** use `linux-x64` or `linux-arm64`. Every download is on the [1.0.7 release](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.7).
 
+Practice with the [Qorx field guide](docs/FIELD_GUIDE.md), with 50 tested answers from the Express and Click source code.
+
 ## Connect it to your AI
 
 ```sh
