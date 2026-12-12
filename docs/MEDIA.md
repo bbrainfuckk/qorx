@@ -1,9 +1,17 @@
 # Media and reviewer notes
 
-![Qorx banner](assets/qorx-img.jpg)
+[![Qorx. Find the lines that matter. Watch the 33-second CLI demo.](assets/qorx-film.jpg)](https://bbrainfuckk.github.io/qorx/trailer.html)
 
 This page is for editors, reviewers, and maintainers who need a short factual
 summary of Qorx.
+
+## Find the lines that matter
+
+A saved note disappears on reload. In 33 seconds, the film follows a local Qorx search from a question to four lines of JavaScript. A developer changes one storage key and reloads the page to check the fix. The animated interface illustrates a reproducible CLI result.
+
+[Watch with captions and transcript](https://bbrainfuckk.github.io/qorx/trailer.html) · [Download the 720p film](https://bbrainfuckk.github.io/qorx/assets/qorx-find-the-lines.mp4) · [Cover](assets/qorx-film.jpg) · [Source example](https://github.com/bbrainfuckk/qorx/tree/main/examples/notes)
+
+The [earlier three-minute film](https://youtu.be/FZGEr7GXuTI) introduces Qorx Void for Windows. The [earlier cover](assets/qorx-img.jpg) combines the Qorx identity with Jan Matejko’s 1873 painting [*Astronomer Copernicus, or Conversations with God*](https://commons.wikimedia.org/wiki/File:Jan_Matejko-Astronomer_Copernicus-Conversation_with_God.jpg).
 
 ## Summary
 
@@ -32,12 +40,11 @@ and has a resolver available.
 | License | AGPL-3.0-only |
 | Repository | https://github.com/bbrainfuckk/qorx |
 | Handbook | https://bbrainfuckk.github.io/qorx/ |
-| Banner image | https://raw.githubusercontent.com/bbrainfuckk/qorx/main/docs/assets/qorx-img.jpg |
+| Banner image | https://raw.githubusercontent.com/bbrainfuckk/qorx/main/docs/assets/qorx-film.jpg |
 
 ## Install surfaces
 
-The current `1.0.8` line is source-first. Registry pages may still show an
-older public line until a maintainer publishes this version.
+The [1.0.8 release](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.8) includes Windows, macOS and Linux builds for x64 and ARM64, with SHA-256 checksums. Registry versions can differ.
 
 - Source: https://github.com/bbrainfuckk/qorx
 - Crates.io package page: https://crates.io/crates/qorx

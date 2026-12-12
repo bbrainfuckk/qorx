@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One note · Qorx example</title>
+<style>
+  body { margin: 0; background: #f7f6f2; color: #201f1d; font: 1rem system-ui, sans-serif; }
+  main { margin: 12vh auto; max-width: 30rem; padding: 1.5rem; }
+  section { background: white; border-radius: 1.5rem; box-shadow: 0 12px 45px #43300b12; padding: 2rem; }
+  label { display: block; font-weight: 650; margin-bottom: 1rem; }
+  textarea { display: block; padding: .25rem; width: 100%; box-sizing: border-box; line-height: 1.5; font-family: inherit; font-size: 1.4rem; border: 0; }
+  button { font: inherit; background: #f3d283; color: inherit; padding: .6rem 1rem; border: 0; border-radius: 1rem; cursor: pointer; }
+  output { margin-left: 1rem; }
+  p { color: #605d56; line-height: 1.6; }
+</style>
+<main>
+  <section>
+    <label for="note">One note</label>
+    <textarea id="note" rows="4" placeholder="Write a note"></textarea>
+    <button type="button">Save</button>
+    <output></output>
+  </section>
+  <p>Try this with sample text. Save a note, then reload the page. This example has a bug for you to find.</p>
+</main>
+<script src="notes.js"></script>
+<script>
+  const note = document.querySelector("#note");
+  const statusText = document.querySelector("output");
+  note.value = loadNote();
+  note.addEventListener("input", () => { statusText.value = ""; });
+  document.querySelector("button").addEventListener("click", () => {
+    saveNote(note.value);
+    statusText.value = "Saved";
+  });
+</script>
+</html>
