@@ -6,7 +6,7 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/bbrainfuckk/qorx/releases/download/v1.0.8/qorx-v1.0.8-windows-x64.zip",
-      "hash": "replace_with_windows_zip_sha256"
+      "hash": "c92c8d85bf3c7d47b5ce787cdbd847311ea890f9a2cb8301014aaaee3bf3e8ef"
     }
   },
   "bin": "qorx.exe",
