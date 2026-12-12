@@ -1,38 +1,36 @@
 WEBVTT
 
-00:00:00.080 --> 00:00:02.140
-[Soft music and a click]
-“Call Sam at 4” is saved.
+00:00:00.120 --> 00:00:01.690
+[Soft piano]
+I saved a note.
 
-00:00:02.250 --> 00:00:04.480
-The page reloads. The note is gone.
+00:00:01.720 --> 00:00:04.160
+Hit refresh. And it’s gone.
 
-00:00:04.600 --> 00:00:07.300
-“Why does my note vanish on reload?”
+00:00:04.600 --> 00:00:07.240
+So I asked my coding assistant why.
 
-00:00:07.600 --> 00:00:11.900
-Two files enter the Void.
-Qorx searches the project locally.
+00:00:07.810 --> 00:00:11.420
+Qorx searches my code,
+right on my computer.
 
-00:00:12.500 --> 00:00:15.620
-Qorx returns notes.js lines 1, 2, 5 and 6.
-The search made zero model calls.
+00:00:12.390 --> 00:00:15.290
+It found four lines
+without calling a model.
 
-00:00:15.740 --> 00:00:18.270
-The app saves to “note”
-but reads from “draft”.
+00:00:15.610 --> 00:00:19.550
+See it? I’m saving to “note,”
+but reading from “draft.”
 
-00:00:18.540 --> 00:00:21.150
-[Typing] The developer replaces
-“draft” with “note” on line 6.
+00:00:19.860 --> 00:00:22.150
+I change “draft” to “note.”
 
-00:00:21.230 --> 00:00:24.000
-Now both functions use the same key.
+00:00:24.360 --> 00:00:25.910
+Refresh again.
 
-00:00:24.330 --> 00:00:27.780
-[Click] The page reloads.
-“Call Sam at 4” is still there.
+00:00:26.010 --> 00:00:27.570
+There it is.
 
-00:00:28.200 --> 00:00:32.850
+00:00:28.450 --> 00:00:32.750
 Qorx. Find the lines that matter.
-Free, open-source CLI. [Music fades]
+[Piano fades]

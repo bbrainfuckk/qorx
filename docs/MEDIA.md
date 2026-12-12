@@ -7,9 +7,9 @@ summary of Qorx.
 
 ## Find the lines that matter
 
-A saved note disappears on reload. In 33 seconds, the film follows a local Qorx search from a question to four lines of JavaScript. A developer changes one storage key and reloads the page to check the fix. The animated interface illustrates a reproducible CLI result.
+A saved note disappears on reload. In 33 seconds, the film follows a local Qorx search from a question to four lines of JavaScript. A developer changes one storage key and reloads the page to check the fix. The animated interface illustrates a reproducible CLI result. The film includes English AI narration from ElevenLabs, an original piano score and synchronized captions.
 
-[Watch with captions and transcript](https://bbrainfuckk.github.io/qorx/trailer.html) · [Download the 720p film](https://bbrainfuckk.github.io/qorx/assets/qorx-find-the-lines.mp4) · [Cover](assets/qorx-film.jpg) · [Source example](https://github.com/bbrainfuckk/qorx/tree/main/examples/notes)
+[Watch with captions and transcript](https://bbrainfuckk.github.io/qorx/trailer.html) · [Download the 720p film](https://bbrainfuckk.github.io/qorx/assets/qorx-find-the-lines.mp4?v=2) · [Cover](assets/qorx-film.jpg) · [Source example](https://github.com/bbrainfuckk/qorx/tree/main/examples/notes)
 
 The [earlier three-minute film](https://youtu.be/FZGEr7GXuTI) introduces Qorx Void for Windows. The [earlier cover](assets/qorx-img.jpg) combines the Qorx identity with Jan Matejko’s 1873 painting [*Astronomer Copernicus, or Conversations with God*](https://commons.wikimedia.org/wiki/File:Jan_Matejko-Astronomer_Copernicus-Conversation_with_God.jpg).
 
