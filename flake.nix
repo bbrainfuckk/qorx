@@ -18,7 +18,7 @@
         {
           default = pkgs.rustPlatform.buildRustPackage {
             pname = "qorx";
-            version = "1.0.7";
+            version = "1.0.8";
             src = ./.;
             cargoLock.lockFile = ./Cargo.lock;
             doCheck = true;

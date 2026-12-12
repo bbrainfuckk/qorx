@@ -1,7 +1,7 @@
 {
   "name": "qorx",
-  "version": "1.0.7",
-  "qorxTag": "v1.0.7",
+  "version": "1.0.8",
+  "qorxTag": "v1.0.8",
   "description": "Qorx language, compiler, and runtime installer.",
   "license": "AGPL-3.0-only",
   "homepage": "https://github.com/bbrainfuckk/qorx",
