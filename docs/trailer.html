@@ -47,9 +47,9 @@
   </header>
   <main>
     <video aria-label="Qorx CLI, Find the lines that matter. 33 seconds. English narration and captions. Transcript below." controls playsinline preload="metadata" poster="assets/qorx-poster.jpg" width="1280" height="720">
-      <source src="assets/qorx-find-the-lines.mp4?v=2" type="video/mp4">
-      <track kind="captions" label="English" srclang="en" src="assets/qorx-find-the-lines.vtt?v=2">
-      <a href="assets/qorx-find-the-lines.mp4?v=2">Download the film</a>
+      <source src="assets/qorx-find-the-lines.mp4?v=3" type="video/mp4">
+      <track kind="captions" label="English" srclang="en" src="assets/qorx-find-the-lines.vtt?v=3">
+      <a href="assets/qorx-find-the-lines.mp4?v=3">Download the film</a>
     </video>
     <div class="intro">
       <h1>Why did my note disappear?</h1>
@@ -57,7 +57,7 @@
       <div class="links">
         <a class="action" href="https://github.com/bbrainfuckk/qorx/releases/latest">Get the free CLI</a>
         <a href="https://github.com/bbrainfuckk/qorx#why-does-my-note-vanish-on-reload">Run this example</a>
-        <a href="assets/qorx-find-the-lines.mp4?v=2" download>Download MP4</a>
+        <a href="assets/qorx-find-the-lines.mp4?v=3" download>Download MP4</a>
       </div>
     </div>
     <section id="try" hidden>
@@ -70,14 +70,14 @@
     </section>
     <details>
       <summary>Transcript and commands</summary>
-      <p><b>0:00</b> “I saved a note. Hit refresh. And it’s gone. So I asked my coding assistant why.” The editor shows “Call Sam at 4” and goes blank on reload.</p>
-      <p><b>0:07</b> “Qorx searches my code, right on my computer.” Two files move into the Void to illustrate the search. From the repository root, the CLI commands are</p>
+      <p><b>0:00</b> Soft chords play as a developer saves “Call Sam at 4” and reloads the page. The note disappears.</p>
+      <p><b>0:04</b> “Qorx maps your project into small pieces called quarks. Each one remembers where it came from. The file, and the line.” The developer asks why the note vanished. Two files move into the Void as Qorx searches the project locally.</p>
+      <p><b>0:13</b> “When your AI asks a question, the whole project narrows to the few lines that answer it.” Four lines from <code>notes.js</code> appear. Line 2 saves the note under <code>"note"</code>, but line 6 reads from <code>"draft"</code>.</p>
+      <p><b>0:19</b> The developer changes <code>"draft"</code> to <code>"note"</code> on line 6. After a reload, “Call Sam at 4” is still there.</p>
+      <p><b>0:28</b> “Machines don’t need walls of text. They need the right lines.” The Qorx mark and the link to the free CLI appear as the music fades.</p>
+      <p>AI narration by Matilda from ElevenLabs. To reproduce this search, run the following from the repository root.</p>
       <pre><code>qorx index examples/notes
 qorx squeeze "saveNote loadNote localStorage" -l 1 -b 120</code></pre>
-      <p><b>0:12</b> “It found four lines without calling a model. See it? I’m saving to ‘note,’ but reading from ‘draft.’” The animation highlights the keys on lines 2 and 6 of <code>notes.js</code>.</p>
-      <p><b>0:19</b> “I change ‘draft’ to ‘note.’ Refresh again. There it is.” The developer edits line 6. After the next reload, “Call Sam at 4” is still there.</p>
-      <p><b>0:28</b> “Qorx. Find the lines that matter.” The Qorx mark appears beside the black hole. The piano fades as the link to the free CLI appears.</p>
-      <p>AI narration by Sarah from ElevenLabs, with an original piano score.</p>
     </details>
   </main>
   <script>

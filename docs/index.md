@@ -1,6 +1,6 @@
 # Qorx handbook
 
-[![Qorx. Find the lines that matter. Watch the 33-second CLI demo.](assets/qorx-film.jpg)](https://bbrainfuckk.github.io/qorx/trailer.html)
+[![Qorx. Find the lines that matter. Watch the 33-second CLI demo.](assets/qorx-film.jpg)](https://bbrainfuckk.github.io/qorx/trailer.html?mix=3)
 
 Qorx stops AI workflows from pasting the same files into every prompt. It is an
 agnostic programming language, compiler, and local bytecode runtime for humans
@@ -14,7 +14,7 @@ Current public version: `1.0.8`.
 
 ## Start here
 
-- [Watch the CLI demo and try the one-word fix](https://bbrainfuckk.github.io/qorx/trailer.html)
+- [Watch the CLI demo and try the one-word fix](https://bbrainfuckk.github.io/qorx/trailer.html?mix=3)
 - [Run the example from the film](https://github.com/bbrainfuckk/qorx#why-does-my-note-vanish-on-reload)
 - [Reader guide](AUDIENCE_GUIDE.md)
 - [Install](INSTALL.md)

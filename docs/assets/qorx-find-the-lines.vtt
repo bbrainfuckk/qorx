@@ -1,36 +1,27 @@
 WEBVTT
 
-00:00:00.120 --> 00:00:01.690
-[Soft piano]
-I saved a note.
+00:00:00.450 --> 00:00:03.800
+[Soft sustained chords]
 
-00:00:01.720 --> 00:00:04.160
-Hit refresh. And it’s gone.
+00:00:04.500 --> 00:00:08.380
+Qorx maps your project into
+small pieces called quarks.
 
-00:00:04.600 --> 00:00:07.240
-So I asked my coding assistant why.
+00:00:08.600 --> 00:00:10.960
+Each one remembers where it came from.
 
-00:00:07.810 --> 00:00:11.420
-Qorx searches my code,
-right on my computer.
+00:00:11.110 --> 00:00:12.940
+The file, and the line.
 
-00:00:12.390 --> 00:00:15.290
-It found four lines
-without calling a model.
+00:00:13.180 --> 00:00:15.390
+When your AI asks a question,
 
-00:00:15.610 --> 00:00:19.550
-See it? I’m saving to “note,”
-but reading from “draft.”
+00:00:15.470 --> 00:00:18.990
+the whole project narrows to
+the few lines that answer it.
 
-00:00:19.860 --> 00:00:22.150
-I change “draft” to “note.”
+00:00:28.240 --> 00:00:30.730
+Machines don’t need walls of text.
 
-00:00:24.360 --> 00:00:25.910
-Refresh again.
-
-00:00:26.010 --> 00:00:27.570
-There it is.
-
-00:00:28.450 --> 00:00:32.750
-Qorx. Find the lines that matter.
-[Piano fades]
+00:00:30.830 --> 00:00:32.810
+They need the right lines.
