@@ -1,10 +1,10 @@
-[![Qorx. Find the lines that matter. Watch a 33-second demo of a note that disappears on reload.](docs/assets/qorx-film.jpg)](https://bbrainfuckk.github.io/qorx/trailer.html?mix=3)
+[![Qorx. Find the lines that matter. Watch a 33-second demo of a note that disappears on reload.](docs/assets/qorx-film.jpg)](https://bbrainfuckk.github.io/qorx/trailer.html?mix=4)
 
 # Qorx
 
 Qorx helps your coding assistant find the lines that explain a bug. It indexes your project on your computer and returns short excerpts with file names and line numbers you can check.
 
-**[Download the free CLI](https://github.com/bbrainfuckk/qorx/releases/latest)** · [Watch the 33-second demo](https://bbrainfuckk.github.io/qorx/trailer.html?mix=3) · [Read the handbook](docs/index.md) · [Qorx Void for Windows](https://qorx.idra-ai.com/)
+**[Download the free CLI](https://github.com/bbrainfuckk/qorx/releases/latest)** · [Watch the 33-second demo](https://bbrainfuckk.github.io/qorx/trailer.html?mix=4) · [Read the handbook](docs/index.md) · [Qorx Void for Windows](https://qorx.idra-ai.com/)
 
 > i kept hitting my limit on Claude Code and Codex. i'd paste one error and it would read the whole file again, when the answer was 3 lines.
 >

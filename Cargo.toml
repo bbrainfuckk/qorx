@@ -14,6 +14,7 @@ keywords = ["qorx", "context", "compiler", "runtime", "ai"]
 categories = ["command-line-utilities", "development-tools"]
 exclude = [
     "docs/assets/qorx-find-the-lines.mp4",
+    "docs/assets/qorx-find-the-lines-hd.mp4",
     "packaging/aur/**",
     "target/**",
     "target-*/**",
