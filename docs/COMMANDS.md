@@ -34,6 +34,8 @@ http://127.0.0.1:47187/monitor
 | `qorx integrate activate -p codex` | Rewrites Qorx-owned Codex connector files. |
 | `qorx -in -p codex` | Shortcut for `integrate activate -p codex`. |
 | `qorx integrate settings --automcp false --autohook false` | Turns connector automation off. |
+| `qorx skills share` | Copies each skill folder found in Claude Code, Codex, Antigravity or OpenCode into the others. |
+| `qorx skills unshare` | Removes the skill copies Qorx made; your own skills stay. |
 
 Plain meaning:
 
@@ -46,7 +48,7 @@ Plain meaning:
 
 | Command | What it does |
 | --- | --- |
-| `qorx index <folder>` | Adds a folder to the local evidence index. |
+| `qorx index <folder>` | Builds the local evidence index for a folder. There is one index, so another folder replaces it. |
 | `qorx atlas` | Prints the readable workspace map. |
 | `qorx atlas query "question"` | Asks Atlas what local areas matter. |
 | `qorx atlas path <start> <end>` | Finds a route between two files. |
@@ -89,6 +91,13 @@ qorx ground "version proof" --answer "Qorx is on 1.0.6."
 | `qorx context expand <handle>` | Expands a supported local handle. |
 | `qorx context fault "query" --handle <handle>` | Pulls proof for a specific query. |
 | `qorx capsule create <folder> --block` | Creates a portable project capsule. |
+| `qorx sidecar --save notes.pb` | Saves your notes and a few project facts to one file. |
+| `qorx sidecar` | Checks the sidecar in use and shows where Qorx looks for it. |
+| `qorx capsule create <folder> --include-sidecar --block` | Adds the notes in that sidecar to a capsule. |
+
+To take your notes to another computer, save a sidecar and copy it there. Put it
+where `qorx sidecar` looks, or set `QORX_SIDECAR_PATH` to the file. Answers that
+use one of its notes show `qorx-sidecar/` as the source.
 
 Boundary:
 
@@ -96,6 +105,9 @@ Boundary:
 - The local runtime must resolve it.
 - If the local index cannot prove the claim, Qorx should refuse or mark it
   unsupported.
+- A sidecar holds your notes word for word. Give it only to people who may read
+  them.
+- A damaged sidecar is reported and skipped. The capsule still loads.
 
 ## Runtime And State
 

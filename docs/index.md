@@ -1,6 +1,6 @@
 # Qorx handbook
 
-![Qorx banner](assets/qorx-img.jpg)
+[![Qorx. Find the lines that matter. Watch the 33-second CLI demo.](assets/qorx-film.jpg)](https://bbrainfuckk.github.io/qorx/trailer.html?mix=4)
 
 Qorx stops AI workflows from pasting the same files into every prompt. It is an
 agnostic programming language, compiler, and local bytecode runtime for humans
@@ -10,10 +10,12 @@ A `.qorx` file can be a compact directive file or a named resolver program.
 Qorx compiles that source to protobuf-envelope `.qorxb` bytecode and resolves it
 against local state.
 
-Current public version: `1.0.6`.
+Current public version: `1.0.8`.
 
 ## Start here
 
+- [Watch the CLI demo and try the one-word fix](https://bbrainfuckk.github.io/qorx/trailer.html?mix=4)
+- [Run the example from the film](https://github.com/bbrainfuckk/qorx#why-does-my-note-vanish-on-reload)
 - [Reader guide](AUDIENCE_GUIDE.md)
 - [Install](INSTALL.md)
 - [Language and runtime](QORX.md)
@@ -44,16 +46,16 @@ Current public version: `1.0.6`.
 - [Qorx language handbook](handbook/language.md)
 - [Benchmarks](benchmarks/README.md)
 - [Qorx papers](papers/README.md)
-- [Release 1.0.6](releases/v1.0.6.md)
+- [Release 1.0.8](releases/v1.0.8.md)
 
 ## Package surfaces
 
-The current `1.0.6` line is source-first. Use [Install](INSTALL.md).
+The current `1.0.8` line is source-first. Use [Install](INSTALL.md).
 Registry and binary package files are kept in the repo, but a channel should be
 treated as live only after the matching public package page or GitHub release
 asset exists for this version.
 
-- [Source tag](https://github.com/bbrainfuckk/qorx/tree/v1.0.6)
+- [Source tag](https://github.com/bbrainfuckk/qorx/tree/v1.0.8)
 - [Crates.io package page](https://crates.io/crates/qorx)
 - [npm package page](https://www.npmjs.com/package/@brainfukk/qorx)
 - [PyPI package page](https://pypi.org/project/qorx/)

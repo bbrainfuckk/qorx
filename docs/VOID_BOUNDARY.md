@@ -9,7 +9,7 @@ production internals are not published here.
 - Qorx Void product behavior and operator documentation;
 - public command, MCP, integration, and security contracts;
 - scoped benchmark summaries and sanitized reproducibility data;
-- Qorx 1.0.6 package recipes and approved release assets;
+- Qorx package recipes and approved release assets;
 - citations, research references, license, governance, and security policy.
 
 ## Excluded here
@@ -27,8 +27,10 @@ It is not the proprietary Qorx Void product implementation.
 ## Current line
 
 ```text
-1.0.6
+1.0.8
 ```
+
+The README lists [what is free and what Void adds](../README.md#qorx-void).
 
 Read the [Qorx Void handbook](void/README.md),
 [security model](void/security-model.md), and

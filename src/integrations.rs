@@ -453,11 +453,8 @@ pub fn activate_enabled(paths: &AppPaths) -> Result<IntegrationReport> {
 fn install_runtime(paths: &AppPaths) -> Result<()> {
     let _ = install_autostart();
     let _ = set_user_env("QORX_GATEWAY", &local_base());
-    let _ = set_user_env("QORX_PROXY_MODE", "aim-proxy");
+    let _ = set_user_env("QORX_PROXY_MODE", "local");
     let _ = set_user_env("QORX_SHIMS", &paths.shim_dir.display().to_string());
-    let _ = crate::aim::resolve_aim_path().map(|path| {
-        let _ = set_user_env("QORX_AIM_PATH", &path.display().to_string());
-    });
     let _ = write_shims(paths);
     let _ = ensure_daemon_running();
     let _ = ensure_tray_running();
@@ -1336,7 +1333,11 @@ fn claude_status(exe: &Path) -> IntegrationStatus {
 }
 
 fn antigravity_status(exe: &Path) -> IntegrationStatus {
-    let installed = command_exists("antigravity");
+    // The Windows app puts no `antigravity` command on PATH, so its config folders count too.
+    let installed = command_exists("antigravity")
+        || mcp_paths_for(IntegrationPlatform::Antigravity)
+            .iter()
+            .any(|path| path.parent().is_some_and(Path::is_dir));
     let opt_in = antigravity_mcp_opt_in();
     let mcp_active = installed && opt_in && antigravity_mcp_config_active(exe);
     let hook_active = installed
@@ -3040,6 +3041,10 @@ fn mcp_paths_for(platform: IntegrationPlatform) -> Vec<PathBuf> {
             let mut paths = Vec::new();
             if let Some(appdata) = appdata.as_ref() {
                 paths.push(appdata.join("Antigravity").join("User").join("mcp.json"));
+            }
+            // Antigravity reads its global MCP servers here since it moved to ~/.gemini/config.
+            if let Some(home) = home.as_ref() {
+                paths.push(home.join(".gemini").join("config").join("mcp_config.json"));
             }
             if let Ok(path) = legacy_gemini_antigravity_mcp_path() {
                 paths.push(path);

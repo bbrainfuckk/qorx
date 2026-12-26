@@ -2,7 +2,7 @@
 
 Report security issues privately to the project owner before public disclosure.
 
-Contact: marvin@orin.work. Alternate: msarvillan@gmail.com.
+Contact: marvin@idra-ai.com. Alternate: msarvillan@gmail.com.
 
 Do not include secrets, private keys, provider tokens, private corpora, or
 machine-specific credentials in public issues.

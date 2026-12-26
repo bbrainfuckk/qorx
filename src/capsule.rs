@@ -10,12 +10,12 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::{
-    aim,
     compression::{estimate_tokens, TOKEN_ESTIMATOR_LABEL},
     config::AppPaths,
     cost_stack,
     index::{self, IndexOptions, RepoAtom, RepoIndex},
-    memory,
+    memory::{self, MemoryItem},
+    sidecar,
     truth::{self, StrictAnswer},
 };
 
@@ -25,7 +25,7 @@ const CAPSULE_SESSION_FILE: &str = "qorx-capsule-session.pb";
 #[derive(Debug, Clone)]
 pub struct CapsuleCreateOptions {
     pub include_memory: bool,
-    pub include_aim: bool,
+    pub include_sidecar: bool,
     pub include_sensitive: bool,
     pub max_files: Option<usize>,
 }
@@ -142,7 +142,7 @@ pub fn create(paths: &AppPaths, root: &Path, options: CapsuleCreateOptions) -> R
 
     if options.include_memory {
         let before = index.atoms.len();
-        append_memory_atoms(paths, &mut index)?;
+        append_notes(memory::read_all(paths)?, "memory", &mut index);
         let added = &index.atoms[before..];
         sources.push(CapsuleSource {
             kind: "marvin_memory".to_string(),
@@ -156,21 +156,8 @@ pub fn create(paths: &AppPaths, root: &Path, options: CapsuleCreateOptions) -> R
         });
     }
 
-    if options.include_aim {
-        let before = index.atoms.len();
-        let aim_report = aim::inspect_default()?;
-        append_aim_atom(&aim_report, &mut index);
-        let added = &index.atoms[before..];
-        sources.push(CapsuleSource {
-            kind: "cosmos_sidecar".to_string(),
-            path: aim_report.path.clone(),
-            included: !added.is_empty(),
-            quarks: added.len(),
-            indexed_tokens: added.iter().map(|atom| atom.token_estimate).sum(),
-            bytes: aim_report.bytes,
-            fingerprint: aim_report.fingerprint,
-            note: "Optional local sidecar metadata included; binary payload stays local inside the Qorx cosmos boundary.".to_string(),
-        });
+    if options.include_sidecar {
+        sources.push(append_sidecar(paths, &mut index)?);
     }
 
     index.updated_at = Utc::now();
@@ -350,18 +337,6 @@ pub fn detect_brvin_candidates() -> Vec<BrvinCandidate> {
     ] {
         push_candidate(&mut candidates, &mut seen, kind, path, selected, note);
     }
-    if let Some(aim_path) =
-        aim::resolve_aim_path().and_then(|path| path.parent().map(Path::to_path_buf))
-    {
-        push_candidate(
-            &mut candidates,
-            &mut seen,
-            "aim_parent",
-            aim_path,
-            true,
-            "Detected optional local sidecar parent.",
-        );
-    }
     candidates
 }
 
@@ -446,7 +421,7 @@ fn create_from_roots(
     }
     if options.include_memory {
         let before = merged.atoms.len();
-        append_memory_atoms(paths, &mut merged)?;
+        append_notes(memory::read_all(paths)?, "memory", &mut merged);
         let added = &merged.atoms[before..];
         sources.push(CapsuleSource {
             kind: "marvin_memory".to_string(),
@@ -459,21 +434,8 @@ fn create_from_roots(
             note: "Local Marvin memory cards included as explicit capsule evidence.".to_string(),
         });
     }
-    if options.include_aim {
-        let before = merged.atoms.len();
-        let aim_report = aim::inspect_default()?;
-        append_aim_atom(&aim_report, &mut merged);
-        let added = &merged.atoms[before..];
-        sources.push(CapsuleSource {
-            kind: "cosmos_sidecar".to_string(),
-            path: aim_report.path.clone(),
-            included: !added.is_empty(),
-            quarks: added.len(),
-            indexed_tokens: added.iter().map(|atom| atom.token_estimate).sum(),
-            bytes: aim_report.bytes,
-            fingerprint: aim_report.fingerprint,
-            note: "Optional local sidecar metadata included; binary payload stays local inside the Qorx cosmos boundary.".to_string(),
-        });
+    if options.include_sidecar {
+        sources.push(append_sidecar(paths, &mut merged)?);
     }
     merged.updated_at = Utc::now();
     merged.atoms.sort_by(|a, b| {
@@ -592,40 +554,55 @@ fn build_prompt_block(parts: PromptParts<'_>) -> String {
     )
 }
 
-fn append_memory_atoms(paths: &AppPaths, index: &mut RepoIndex) -> Result<()> {
-    for item in memory::read_all(paths)? {
+/// Each note gets a path of its own, so an answer shows which file it came from.
+fn append_notes(notes: Vec<MemoryItem>, kind: &str, index: &mut RepoIndex) {
+    for item in notes {
         let content_hash =
             hex_sha256(format!("{}\n{}\n{}", item.kind, item.summary, item.text).as_bytes());
         let text = format!(
             "kind: {}\nsummary: {}\ntext: {}",
             item.kind, item.summary, item.text
         );
+        // The same note can be saved here and also arrive in a sidecar.
+        if index.atoms.iter().any(|atom| atom.text == text) {
+            continue;
+        }
         index.atoms.push(synthetic_atom(
-            "memory",
-            &format!("qorx-memory/{}.md", &content_hash[..12]),
+            kind,
+            &format!("qorx-{kind}/{}.md", &content_hash[..12]),
             &text,
-            item.token_estimate,
+            estimate_tokens(&item.text),
         ));
     }
-    Ok(())
 }
 
-fn append_aim_atom(report: &aim::AimReport, index: &mut RepoIndex) {
-    if !report.found {
-        return;
+fn append_sidecar(paths: &AppPaths, index: &mut RepoIndex) -> Result<CapsuleSource> {
+    let (report, notes) = sidecar::open(&sidecar::path_in_use(paths));
+    let before = index.atoms.len();
+    if let Some(facts) = &report.metadata {
+        let text = format!("sidecar facts\n{}", serde_json::to_string_pretty(facts)?);
+        index.atoms.push(synthetic_atom(
+            "sidecar",
+            "qorx-sidecar/metadata.json",
+            &text,
+            estimate_tokens(&text),
+        ));
     }
-    let text = serde_json::to_string_pretty(report).unwrap_or_else(|_| {
-        format!(
-            "local sidecar path={:?} bytes={} fingerprint={:?}",
-            report.path, report.bytes, report.fingerprint
-        )
-    });
-    index.atoms.push(synthetic_atom(
-        "sidecar",
-        "qorx-sidecar/metadata.json",
-        &text,
-        estimate_tokens(&text),
-    ));
+    append_notes(notes, "sidecar", index);
+    let added = &index.atoms[before..];
+    Ok(CapsuleSource {
+        kind: "cosmos_sidecar".to_string(),
+        path: report.path,
+        included: !added.is_empty(),
+        quarks: added.len(),
+        indexed_tokens: added.iter().map(|atom| atom.token_estimate).sum(),
+        bytes: report.bytes,
+        fingerprint: report.fingerprint,
+        note: report.problem.unwrap_or_else(|| {
+            "Notes and project facts from a sidecar file, saved on this or another computer."
+                .to_string()
+        }),
+    })
 }
 
 fn synthetic_atom(kind: &str, path: &str, text: &str, token_estimate: u64) -> RepoAtom {

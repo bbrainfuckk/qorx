@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "qorx"
-version = "1.0.6"
+version = "1.0.8"
 description = "Qorx programming language, compiler, bytecode runtime, and local context resolver."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "AGPL-3.0-only"
-authors = [{ name = "Marvin Sarreal Villanueva", email = "marvin@orin.work" }]
+authors = [{ name = "Marvin Sarreal Villanueva", email = "marvin@idra-ai.com" }]
 maintainers = [{ name = "Marvin Sarreal Villanueva", email = "msarvillan@gmail.com" }]
 keywords = ["qorx", "compiler", "runtime", "context", "ai-language"]
 classifiers = [

@@ -77,7 +77,7 @@ reference.
 | `qorx marvin` | Backward-compatible owner shortcut for compact agent context. |
 | `qorx a2a` | Produce agent-to-agent cards and task helpers. |
 | `qorx cosmos` | Report compatibility state for older local data. |
-| `qorx aim` | Inspect AIM-compatible local context. |
+| `qorx sidecar` | Check the sidecar in use, or save your notes and project facts to a new one. |
 
 ## CLI: language and compiler
 
@@ -101,6 +101,7 @@ reference.
 | `qorx adapters` | List optional local adapters. |
 | `qorx install` | Install Qorx and connect selected supported agents. |
 | `qorx integrate` | Activate, deactivate, inspect, or configure agent connectors. |
+| `qorx skills` | Share skill folders between Claude Code, Codex, Antigravity and OpenCode (`share`), or remove Qorx's copies (`unshare`). |
 | `qorx mcp` | Run the local MCP stdio server. |
 | `qorx run` | Run a provider client through the public Qorx shim contract. |
 | `qorx patch` | Ask a configured provider client for a patch, with explicit apply control. |

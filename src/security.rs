@@ -1,6 +1,6 @@
 use std::{env, fs, path::Path, process::Command};
 
-use anyhow::{anyhow, Result};
+use anyhow::{anyhow, bail, Result};
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use chrono::Utc;
 use ed25519_dalek::{
@@ -15,11 +15,13 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::{
-    aim::{inspect_default, AimReport},
     config::AppPaths,
     index::load_index,
     session::build_session_pointer,
+    sidecar::{self, SidecarReport},
 };
+
+const SCHEMA: &str = "qorx.hybrid-provenance.v2";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProvenanceManifest {
@@ -46,7 +48,7 @@ pub struct ProvenanceSubject {
     pub session_root_fingerprint: String,
     pub indexed_tokens: u64,
     pub q_drive_target: String,
-    pub aim: AimReport,
+    pub sidecar: SidecarReport,
     pub canonical_sha256: String,
 }
 
@@ -90,7 +92,7 @@ pub fn attest(paths: &AppPaths) -> Result<ProvenanceManifest> {
         subject: unsigned.subject,
         signatures,
         verified,
-        boundary: "Hybrid provenance signs Qorx/AIM state with Ed25519 and ML-DSA-65. Private seed storage is local filesystem ACL-protected on creation where the OS allows it, but it is not passphrase-encrypted or stored in a hardware/OS key vault. This is C2PA-style provenance metadata, not a full embedded C2PA asset manifest or FIPS validation certificate.".to_string(),
+        boundary: "Hybrid provenance signs Qorx and sidecar state with Ed25519 and ML-DSA-65. Private seed storage is local filesystem ACL-protected on creation where the OS allows it, but it is not passphrase-encrypted or stored in a hardware/OS key vault. This is C2PA-style provenance metadata, not a full embedded C2PA asset manifest or FIPS validation certificate.".to_string(),
     };
     crate::proto_store::save(&paths.provenance_file, &manifest)?;
     Ok(manifest)
@@ -98,8 +100,13 @@ pub fn attest(paths: &AppPaths) -> Result<ProvenanceManifest> {
 
 pub fn verify_saved(paths: &AppPaths) -> Result<ProvenanceManifest> {
     let legacy = paths.provenance_file.with_extension("json");
-    let mut manifest: ProvenanceManifest =
+    let saved: serde_json::Value =
         crate::proto_store::load_required(&paths.provenance_file, &[legacy.as_path()])?;
+    // What a record covers changed, so an older one can't be checked here. That is not tampering.
+    if saved["schema"] != SCHEMA {
+        bail!("This record was signed by another version of Qorx. Run `qorx security attest` to sign a new one.");
+    }
+    let mut manifest: ProvenanceManifest = serde_json::from_value(saved)?;
     let unsigned = UnsignedProvenance {
         schema: manifest.schema.clone(),
         created_at: manifest.created_at.clone(),
@@ -115,13 +122,12 @@ pub fn verify_saved(paths: &AppPaths) -> Result<ProvenanceManifest> {
 fn build_unsigned(paths: &AppPaths) -> Result<UnsignedProvenance> {
     let index = load_index(&paths.index_file)?;
     let session = build_session_pointer(&index);
-    let aim = inspect_default()?;
     let subject = ProvenanceSubject {
         session_handle: session.handle,
         session_root_fingerprint: session.root_fingerprint,
         indexed_tokens: session.indexed_tokens,
         q_drive_target: paths.data_dir.display().to_string(),
-        aim,
+        sidecar: sidecar::inspect(paths),
         canonical_sha256: String::new(),
     };
     let standards = ProvenanceStandards {
@@ -131,7 +137,7 @@ fn build_unsigned(paths: &AppPaths) -> Result<UnsignedProvenance> {
             .to_string(),
     };
     let mut unsigned = UnsignedProvenance {
-        schema: "qorx.hybrid-provenance.v1".to_string(),
+        schema: SCHEMA.to_string(),
         created_at: Utc::now().to_rfc3339(),
         qorx_version: crate::version::QORX_VERSION.to_string(),
         standards,
@@ -296,6 +302,12 @@ mod tests {
         assert!(manifest.verified);
         assert_eq!(manifest.signatures.ml_dsa_parameter_set, "ML-DSA-65");
         assert!(verify_saved(&paths).unwrap().verified);
+
+        let mut older = serde_json::to_value(&manifest).unwrap();
+        older["schema"] = "qorx.hybrid-provenance.v1".into();
+        crate::proto_store::save(&paths.provenance_file, &older).unwrap();
+        let error = verify_saved(&paths).unwrap_err().to_string();
+        assert!(error.contains("qorx security attest"), "{error}");
 
         let _ = fs::remove_dir_all(tmp);
     }

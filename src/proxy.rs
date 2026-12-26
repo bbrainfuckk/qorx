@@ -33,215 +33,6 @@ use crate::{
 
 const MONITOR_HTML: &str = include_str!("monitor.html");
 
-#[cfg(test)]
-mod monitor_tests {
-    #[test]
-    fn monitor_opens_with_one_consumer_story() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("<title>Qorx Monitor</title>"));
-        assert!(html.contains("id=\"runtimeTitle\">Qorx"));
-        assert!(html.contains("id=\"voidSwitch\""));
-        assert!(html.contains("class=\"switch-orb\""));
-        assert!(html.contains("aria-pressed=\"false\""));
-        assert!(html.contains("id=\"switchState\""));
-        assert!(html.contains("Qorx is off"));
-        assert!(html.contains("tokens on this computer and sent"));
-        let switch = html.find("id=\"voidSwitch\"").expect("switch");
-        let kept = html.find("id=\"keptTokens\"").expect("kept counter");
-        let prefs = html.find("id=\"preferencesPanel\"").expect("preferences");
-        assert!(switch < kept);
-        assert!(kept < prefs);
-        assert!(!html.contains("sprite-board"));
-        assert!(!html.contains("pixel-character"));
-        assert!(!html.contains("RAM quarks"));
-    }
-
-    #[test]
-    fn monitor_uses_the_website_font_system() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("--bg:#f4f3ee"));
-        assert!(html.contains("--paper:#fbfaf5"));
-        assert!(html.contains("--logo:#050505"));
-        assert!(html.contains("--logo:#f7f3ea"));
-        assert!(html.contains("fonts.googleapis.com/css2?family=Geist"));
-        assert!(html.contains("family=Instrument+Serif"));
-        assert!(html.contains("\"Geist\""));
-        assert!(html.contains("\"Geist Mono\""));
-        assert!(html.contains("--accent-font:\"Instrument Serif\""));
-        assert!(html.contains("\"SF Pro Display\""));
-        assert!(html.contains("--ui:-apple-system,BlinkMacSystemFont"));
-        assert!(html.contains("\"SF Pro Text\""));
-        assert!(html.contains("--num:var(--display)"));
-        assert!(html.contains("color:var(--logo)"));
-        assert!(html.contains("font-family:var(--ui)"));
-        assert!(html.contains("font-family:var(--display)"));
-        assert!(html.contains("font-family:var(--accent-font)"));
-        assert!(html.contains("font-family:var(--mono)"));
-        assert!(html.contains("font-style:italic"));
-        assert!(html.contains("font-style:normal"));
-        assert!(html.contains("Q<sup>x</sup>"));
-        assert!(!html.contains("\"New York\""));
-        assert!(!html.contains("linear-gradient"));
-        assert!(!html.contains("radial-gradient"));
-        assert!(!html.contains("repeating-linear-gradient"));
-    }
-
-    #[test]
-    fn monitor_surfaces_only_the_numbers_a_customer_needs_first() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("Kept here"));
-        assert!(html.contains("Sent to AI"));
-        assert!(html.contains("Reduction"));
-        assert!(html.contains("Avoided input cost"));
-        assert!(html.contains("id=\"keptTokens\""));
-        assert!(html.contains("id=\"sentTokens\""));
-        assert!(html.contains("id=\"reduction\""));
-        assert!(html.contains("id=\"savedUsd\""));
-        assert!(html.contains("id=\"plainStatus\""));
-        assert!(html.contains("s.context_omitted_tokens"));
-        assert!(html.contains("s.context_sent_tokens"));
-        assert!(html.contains("s.context_reduction_x"));
-        assert!(html.contains("s.context_usd_saved"));
-        let kept = html.find("id=\"keptTokens\"").expect("kept counter");
-        let sent = html.find("id=\"sentTokens\"").expect("sent counter");
-        let reduction = html.find("id=\"reduction\"").expect("reduction counter");
-        let savings = html.find("id=\"savedUsd\"").expect("saved counter");
-        let preferences = html
-            .find("id=\"preferencesPanel\"")
-            .expect("preferences panel");
-        assert!(kept < sent);
-        assert!(sent < reduction);
-        assert!(reduction < savings);
-        assert!(savings < preferences);
-        assert!(!html.contains("aria-label=\"Context movement\""));
-        assert!(!html.contains("aria-label=\"Session numbers\""));
-    }
-
-    #[test]
-    fn monitor_rolls_counter_changes_like_an_odometer() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("@keyframes counter-roll"));
-        assert!(html.contains("prefers-reduced-motion:reduce"));
-        assert!(html.contains("function animateCounter"));
-        assert!(html.contains("requestAnimationFrame(frame)"));
-        assert!(html.contains("is-rolling"));
-        assert!(html.contains("animateCounter(\"keptTokens\""));
-        assert!(html.contains("animateCounter(\"sentTokens\""));
-        assert!(html.contains("animateCounter(\"reduction\""));
-        assert!(html.contains("animateCounter(\"savedUsd\""));
-    }
-
-    #[test]
-    fn monitor_keeps_power_tools_available_but_not_first() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("<details class=\"details-block\" id=\"advancedDetails\">"));
-        assert!(html.contains("Workspace Map"));
-        assert!(html.contains("id=\"atlasCanvas\""));
-        assert!(html.contains("function renderAtlasScene"));
-        assert!(html.contains("Advanced data"));
-        assert!(html.contains("The live map above is the simple view"));
-        assert!(html.contains("Connected areas"));
-        assert!(html.contains("Find a path"));
-        assert!(html.contains("File tree"));
-        assert!(html.contains("id=\"atlasZoomIn\""));
-        assert!(html.contains("id=\"atlasZoomOut\""));
-        assert!(html.contains("function setAtlasZoom"));
-        assert!(html.contains("atlas-overlay"));
-        assert!(html.contains("pointerdown"));
-        assert!(html.contains("panX"));
-        assert!(!html.contains("id=\"atlasFocus\""));
-        assert!(!html.contains("Suggested checks"));
-        assert!(html.contains("/graph?limit=96"));
-        assert!(html.contains("/atlas?limit=96"));
-        assert!(html.contains("graphQuery"));
-        assert!(html.contains("graphPathSource"));
-        assert!(html.contains("graphPathTarget"));
-    }
-
-    #[test]
-    fn monitor_focus_points_at_local_workspaces() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("id=\"workspaceShelf\""));
-        assert!(html.contains("workspaceTargets"));
-        assert!(html.contains("function workspaceKey"));
-        assert!(html.contains("function renderWorkspaceShelf"));
-        assert!(html.contains("function focusWorkspace"));
-        assert!(html.contains("Filter map by folder or file"));
-        assert!(html.contains("Other files are still searchable"));
-        assert!(html.contains("return openWorkspacePicker()"));
-        assert!(html.contains("$(\"graphQuery\").addEventListener(\"keydown\""));
-    }
-
-    #[test]
-    fn monitor_focus_can_pick_a_workspace_folder() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("id=\"workspaceDirectoryInput\""));
-        assert!(html.contains("webkitdirectory"));
-        assert!(html.contains("function openWorkspacePicker"));
-        assert!(html.contains("showDirectoryPicker"));
-        assert!(html.contains("focusWorkspaceFromFolderName"));
-    }
-
-    #[test]
-    fn monitor_preserves_integrations_and_live_endpoint_controls() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("/health"));
-        assert!(html.contains("/stats"));
-        assert!(html.contains("/integrations"));
-        assert!(html.contains("/integrations/settings"));
-        assert!(html.contains("/integrations/activate"));
-        assert!(html.contains("/account/status"));
-        assert!(html.contains("/account/connect"));
-        assert!(html.contains("/account/disconnect"));
-        assert!(html.contains("qorx_account"));
-        assert!(html.contains("automcpSwitch"));
-        assert!(html.contains("autohookSwitch"));
-        assert!(html.contains("Agent context"));
-        assert!(html.contains("data-context-mode=\"auto\""));
-        assert!(html.contains("data-context-mode=\"readable\""));
-        assert!(html.contains("data-context-mode=\"deep\""));
-        assert!(html.contains("data-context-mode=\"off\""));
-        assert!(!html.contains("Prompt injection"));
-        assert!(!html.contains(&["private", "internals"].join(" ")));
-        assert!(html.contains("codex_context_mode"));
-        assert!(html.contains("Docs"));
-        assert!(html.contains("What Qorx does"));
-        assert!(html.contains("Proof boundary"));
-        assert!(html.contains("qorx man"));
-        assert!(html.contains("qorx integrate status"));
-        assert!(html.contains("qorx atlas export"));
-        assert!(html.contains("Qorx CLI, version 1.0.6"));
-        assert!(html.contains("platformTiles"));
-        assert!(html.contains("https://qorx.orin.work/dashboard#account"));
-        assert!(html.contains("Google Login"));
-        assert!(html.contains("No cloud account connected."));
-        assert!(html.contains("Turn on MCP + hooks"));
-        assert!(html.contains("Turn off MCP + hooks"));
-        assert!(html.contains("id=\"preferencesPanel\" hidden"));
-        assert!(html.contains("id=\"settingsButton\""));
-        assert!(html.contains("Preferences"));
-    }
-
-    #[test]
-    fn monitor_documents_default_on_integration_protocol() {
-        let html = super::MONITOR_HTML;
-
-        assert!(html.contains("MCP + hooks are on by default."));
-        assert!(html.contains("MCP + hooks are off from this device."));
-        assert!(!html.contains("MCP + hooks are off until enabled."));
-    }
-
-    #[test]
-    fn monitor_defaults_to_public_void_and_can_reflect_runtime_product() {
-        let html = super::MONITOR_HTML;
-        assert!(html.contains("const product=s.product||\"Qorx\";"));
-        assert!(html.contains("document.title=`${product} Monitor`;"));
-        assert!(html.contains("setText(\"runtimeTitle\",product);"));
-        assert!(html.contains("document.body.dataset.product"));
-        assert!(html.contains("setTheme(localStorage.qorxTheme||\"light\")"));
-    }
-}
-
 #[derive(Debug, Clone, Deserialize)]
 struct IntegrationActionParams {
     platform: Option<String>,
@@ -2181,5 +1972,214 @@ mod tests {
             .expect("system time before unix epoch")
             .as_nanos();
         std::env::temp_dir().join(format!("{prefix}-{}-{suffix}", std::process::id()))
+    }
+}
+
+#[cfg(test)]
+mod monitor_tests {
+    #[test]
+    fn monitor_opens_with_one_consumer_story() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("<title>Qorx Monitor</title>"));
+        assert!(html.contains("id=\"runtimeTitle\">Qorx"));
+        assert!(html.contains("id=\"voidSwitch\""));
+        assert!(html.contains("class=\"switch-orb\""));
+        assert!(html.contains("aria-pressed=\"false\""));
+        assert!(html.contains("id=\"switchState\""));
+        assert!(html.contains("Qorx is off"));
+        assert!(html.contains("tokens on this computer and sent"));
+        let switch = html.find("id=\"voidSwitch\"").expect("switch");
+        let kept = html.find("id=\"keptTokens\"").expect("kept counter");
+        let prefs = html.find("id=\"preferencesPanel\"").expect("preferences");
+        assert!(switch < kept);
+        assert!(kept < prefs);
+        assert!(!html.contains("sprite-board"));
+        assert!(!html.contains("pixel-character"));
+        assert!(!html.contains("RAM quarks"));
+    }
+
+    #[test]
+    fn monitor_uses_the_website_font_system() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("--bg:#f4f3ee"));
+        assert!(html.contains("--paper:#fbfaf5"));
+        assert!(html.contains("--logo:#050505"));
+        assert!(html.contains("--logo:#f7f3ea"));
+        assert!(html.contains("fonts.googleapis.com/css2?family=Geist"));
+        assert!(html.contains("family=Instrument+Serif"));
+        assert!(html.contains("\"Geist\""));
+        assert!(html.contains("\"Geist Mono\""));
+        assert!(html.contains("--accent-font:\"Instrument Serif\""));
+        assert!(html.contains("\"SF Pro Display\""));
+        assert!(html.contains("--ui:-apple-system,BlinkMacSystemFont"));
+        assert!(html.contains("\"SF Pro Text\""));
+        assert!(html.contains("--num:var(--display)"));
+        assert!(html.contains("color:var(--logo)"));
+        assert!(html.contains("font-family:var(--ui)"));
+        assert!(html.contains("font-family:var(--display)"));
+        assert!(html.contains("font-family:var(--accent-font)"));
+        assert!(html.contains("font-family:var(--mono)"));
+        assert!(html.contains("font-style:italic"));
+        assert!(html.contains("font-style:normal"));
+        assert!(html.contains("Q<sup>x</sup>"));
+        assert!(!html.contains("\"New York\""));
+        assert!(!html.contains("linear-gradient"));
+        assert!(!html.contains("radial-gradient"));
+        assert!(!html.contains("repeating-linear-gradient"));
+    }
+
+    #[test]
+    fn monitor_surfaces_only_the_numbers_a_customer_needs_first() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("Kept here"));
+        assert!(html.contains("Sent to AI"));
+        assert!(html.contains("Reduction"));
+        assert!(html.contains("Avoided input cost"));
+        assert!(html.contains("id=\"keptTokens\""));
+        assert!(html.contains("id=\"sentTokens\""));
+        assert!(html.contains("id=\"reduction\""));
+        assert!(html.contains("id=\"savedUsd\""));
+        assert!(html.contains("id=\"plainStatus\""));
+        assert!(html.contains("s.context_omitted_tokens"));
+        assert!(html.contains("s.context_sent_tokens"));
+        assert!(html.contains("s.context_reduction_x"));
+        assert!(html.contains("s.context_usd_saved"));
+        let kept = html.find("id=\"keptTokens\"").expect("kept counter");
+        let sent = html.find("id=\"sentTokens\"").expect("sent counter");
+        let reduction = html.find("id=\"reduction\"").expect("reduction counter");
+        let savings = html.find("id=\"savedUsd\"").expect("saved counter");
+        let preferences = html
+            .find("id=\"preferencesPanel\"")
+            .expect("preferences panel");
+        assert!(kept < sent);
+        assert!(sent < reduction);
+        assert!(reduction < savings);
+        assert!(savings < preferences);
+        assert!(!html.contains("aria-label=\"Context movement\""));
+        assert!(!html.contains("aria-label=\"Session numbers\""));
+    }
+
+    #[test]
+    fn monitor_rolls_counter_changes_like_an_odometer() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("@keyframes counter-roll"));
+        assert!(html.contains("prefers-reduced-motion:reduce"));
+        assert!(html.contains("function animateCounter"));
+        assert!(html.contains("requestAnimationFrame(frame)"));
+        assert!(html.contains("is-rolling"));
+        assert!(html.contains("animateCounter(\"keptTokens\""));
+        assert!(html.contains("animateCounter(\"sentTokens\""));
+        assert!(html.contains("animateCounter(\"reduction\""));
+        assert!(html.contains("animateCounter(\"savedUsd\""));
+    }
+
+    #[test]
+    fn monitor_keeps_power_tools_available_but_not_first() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("<details class=\"details-block\" id=\"advancedDetails\">"));
+        assert!(html.contains("Workspace Map"));
+        assert!(html.contains("id=\"atlasCanvas\""));
+        assert!(html.contains("function renderAtlasScene"));
+        assert!(html.contains("Advanced data"));
+        assert!(html.contains("The live map above is the simple view"));
+        assert!(html.contains("Connected areas"));
+        assert!(html.contains("Find a path"));
+        assert!(html.contains("File tree"));
+        assert!(html.contains("id=\"atlasZoomIn\""));
+        assert!(html.contains("id=\"atlasZoomOut\""));
+        assert!(html.contains("function setAtlasZoom"));
+        assert!(html.contains("atlas-overlay"));
+        assert!(html.contains("pointerdown"));
+        assert!(html.contains("panX"));
+        assert!(!html.contains("id=\"atlasFocus\""));
+        assert!(!html.contains("Suggested checks"));
+        assert!(html.contains("/graph?limit=96"));
+        assert!(html.contains("/atlas?limit=96"));
+        assert!(html.contains("graphQuery"));
+        assert!(html.contains("graphPathSource"));
+        assert!(html.contains("graphPathTarget"));
+    }
+
+    #[test]
+    fn monitor_focus_points_at_local_workspaces() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("id=\"workspaceShelf\""));
+        assert!(html.contains("workspaceTargets"));
+        assert!(html.contains("function workspaceKey"));
+        assert!(html.contains("function renderWorkspaceShelf"));
+        assert!(html.contains("function focusWorkspace"));
+        assert!(html.contains("Filter map by folder or file"));
+        assert!(html.contains("Other files are still searchable"));
+        assert!(html.contains("return openWorkspacePicker()"));
+        assert!(html.contains("$(\"graphQuery\").addEventListener(\"keydown\""));
+    }
+
+    #[test]
+    fn monitor_focus_can_pick_a_workspace_folder() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("id=\"workspaceDirectoryInput\""));
+        assert!(html.contains("webkitdirectory"));
+        assert!(html.contains("function openWorkspacePicker"));
+        assert!(html.contains("showDirectoryPicker"));
+        assert!(html.contains("focusWorkspaceFromFolderName"));
+    }
+
+    #[test]
+    fn monitor_preserves_integrations_and_live_endpoint_controls() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("/health"));
+        assert!(html.contains("/stats"));
+        assert!(html.contains("/integrations"));
+        assert!(html.contains("/integrations/settings"));
+        assert!(html.contains("/integrations/activate"));
+        assert!(html.contains("/account/status"));
+        assert!(html.contains("/account/connect"));
+        assert!(html.contains("/account/disconnect"));
+        assert!(html.contains("qorx_account"));
+        assert!(html.contains("automcpSwitch"));
+        assert!(html.contains("autohookSwitch"));
+        assert!(html.contains("Agent context"));
+        assert!(html.contains("data-context-mode=\"auto\""));
+        assert!(html.contains("data-context-mode=\"readable\""));
+        assert!(html.contains("data-context-mode=\"deep\""));
+        assert!(html.contains("data-context-mode=\"off\""));
+        assert!(!html.contains("Prompt injection"));
+        assert!(!html.contains(&["private", "internals"].join(" ")));
+        assert!(html.contains("codex_context_mode"));
+        assert!(html.contains("Docs"));
+        assert!(html.contains("What Qorx does"));
+        assert!(html.contains("Proof boundary"));
+        assert!(html.contains("qorx man"));
+        assert!(html.contains("qorx integrate status"));
+        assert!(html.contains("qorx atlas export"));
+        assert!(html.contains("Qorx CLI, version 1.0.8"));
+        assert!(html.contains("platformTiles"));
+        assert!(html.contains("https://qorx.orin.work/dashboard#account"));
+        assert!(html.contains("Google Login"));
+        assert!(html.contains("No cloud account connected."));
+        assert!(html.contains("Turn on MCP + hooks"));
+        assert!(html.contains("Turn off MCP + hooks"));
+        assert!(html.contains("id=\"preferencesPanel\" hidden"));
+        assert!(html.contains("id=\"settingsButton\""));
+        assert!(html.contains("Preferences"));
+    }
+
+    #[test]
+    fn monitor_documents_default_on_integration_protocol() {
+        let html = super::MONITOR_HTML;
+
+        assert!(html.contains("MCP + hooks are on by default."));
+        assert!(html.contains("MCP + hooks are off from this device."));
+        assert!(!html.contains("MCP + hooks are off until enabled."));
+    }
+
+    #[test]
+    fn monitor_defaults_to_public_void_and_can_reflect_runtime_product() {
+        let html = super::MONITOR_HTML;
+        assert!(html.contains("const product=s.product||\"Qorx\";"));
+        assert!(html.contains("document.title=`${product} Monitor`;"));
+        assert!(html.contains("setText(\"runtimeTitle\",product);"));
+        assert!(html.contains("document.body.dataset.product"));
+        assert!(html.contains("setTheme(localStorage.qorxTheme||\"light\")"));
     }
 }
