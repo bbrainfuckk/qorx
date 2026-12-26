@@ -97,7 +97,7 @@ are planning and proof numbers.
 
 ## Request allowance math
 
-Qorx Void Starter uses a service-side request allowance:
+The hosted Qorx API uses a service-side request allowance:
 
 ```text
 included_requests = 5000
@@ -106,8 +106,7 @@ remaining_requests = max(0, included_requests - used_requests)
 usage_ratio = used_requests / included_requests
 ```
 
-Only successful metered Void/Cloud service actions should count. Local CE
-commands stay unmetered.
+Only successful API calls should count. Local commands are not metered.
 
 The service should record an idempotent request id so retries do not burn extra
 allowance:

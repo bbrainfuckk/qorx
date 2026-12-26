@@ -1,9 +1,9 @@
 [package]
 name = "qorx"
-version = "1.0.7"
+version = "1.0.8"
 edition = "2021"
 autobins = false
-authors = ["Marvin Sarreal Villanueva <marvin@orin.work>"]
+authors = ["Marvin Sarreal Villanueva <marvin@idra-ai.com>"]
 description = "Qorx programming language, compiler, bytecode runtime, and local context resolver."
 homepage = "https://github.com/bbrainfuckk/qorx"
 repository = "https://github.com/bbrainfuckk/qorx"
@@ -13,6 +13,8 @@ license = "AGPL-3.0-only"
 keywords = ["qorx", "context", "compiler", "runtime", "ai"]
 categories = ["command-line-utilities", "development-tools"]
 exclude = [
+    "docs/assets/qorx-find-the-lines.mp4",
+    "docs/assets/qorx-find-the-lines-hd.mp4",
     "packaging/aur/**",
     "target/**",
     "target-*/**",

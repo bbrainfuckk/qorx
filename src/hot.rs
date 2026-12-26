@@ -5,11 +5,11 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
 use crate::{
-    aim::AimReport,
     compression::AtomStore,
     config::AppPaths,
     index::{load_index, RepoIndex},
     response_cache::ExactResponseCache,
+    sidecar::SidecarReport,
 };
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -22,9 +22,7 @@ pub struct RamHotReport {
     pub index_hot: bool,
     pub index_quarks: usize,
     pub indexed_tokens: u64,
-    #[serde(alias = "aim_hot")]
     pub sidecar_hot: bool,
-    #[serde(alias = "aim_bytes")]
     pub sidecar_bytes: u64,
     pub quark_store_entries: usize,
     pub response_cache_entries: usize,
@@ -39,7 +37,7 @@ pub struct HotBytesReport {
 
 #[derive(Debug, Clone)]
 pub struct RamHotState {
-    pub aim: AimReport,
+    pub sidecar: SidecarReport,
     pub index: Option<RepoIndex>,
     pub stats_bytes: Option<Vec<u8>>,
     pub provenance_bytes: Option<Vec<u8>>,
@@ -52,7 +50,7 @@ pub fn load(
     cache: &ExactResponseCache,
 ) -> Result<RamHotState> {
     let index = load_index(&paths.index_file).ok();
-    let aim = crate::aim::inspect_default()?;
+    let sidecar = crate::sidecar::inspect(paths);
     let stats_bytes = read_optional(&paths.stats_file)?;
     let provenance_bytes = read_optional(&paths.provenance_file)?;
     let index_bytes = file_len(&paths.index_file);
@@ -70,11 +68,11 @@ pub fn load(
     let indexed_tokens = index.as_ref().map(RepoIndex::total_tokens).unwrap_or(0);
     let index_quarks = index.as_ref().map(|index| index.atoms.len()).unwrap_or(0);
     let total_hot_bytes =
-        index_bytes + quark_bytes + cache_bytes + stats_len + provenance_len + aim.bytes;
+        index_bytes + quark_bytes + cache_bytes + stats_len + provenance_len + sidecar.bytes;
     let index_hot = index.is_some();
 
     Ok(RamHotState {
-        aim: aim.clone(),
+        sidecar: sidecar.clone(),
         index,
         stats_bytes,
         provenance_bytes,
@@ -87,8 +85,8 @@ pub fn load(
             index_hot,
             index_quarks,
             indexed_tokens,
-            sidecar_hot: aim.found,
-            sidecar_bytes: aim.bytes,
+            sidecar_hot: sidecar.metadata.is_some(),
+            sidecar_bytes: sidecar.bytes,
             quark_store_entries: atoms.atoms.len(),
             response_cache_entries: cache.entries.len(),
             boundary: "This endpoint reports Qorx state already loaded in the process heap. It is not a RAM disk and does not provide block-cache semantics. RAM-backed Cosmos storage requires a native RAM-disk backend and is reported separately.".to_string(),
@@ -105,7 +103,7 @@ pub fn status_from_disk(paths: &AppPaths) -> Result<RamHotReport> {
 pub fn state_json(state: &RamHotState) -> Value {
     json!({
         "report": state.report,
-        "sidecar": state.aim,
+        "sidecar": state.sidecar,
         "resident_bytes": HotBytesReport {
             stats_bytes: state.stats_bytes.as_ref().map(|bytes| bytes.len() as u64).unwrap_or(0),
             provenance_bytes: state.provenance_bytes.as_ref().map(|bytes| bytes.len() as u64).unwrap_or(0),

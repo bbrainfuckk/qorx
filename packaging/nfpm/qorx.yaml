@@ -1,10 +1,10 @@
 name: qorx
 arch: amd64
 platform: linux
-version: 1.0.7
+version: 1.0.8
 section: devel
 priority: optional
-maintainer: Marvin Sarreal Villanueva <marvin@orin.work>
+maintainer: Marvin Sarreal Villanueva <marvin@idra-ai.com>
 description: Qorx programming language, compiler, and local runtime.
 homepage: https://github.com/bbrainfuckk/qorx
 license: AGPL-3.0-only

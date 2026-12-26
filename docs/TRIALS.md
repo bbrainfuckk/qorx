@@ -2,12 +2,13 @@
 
 Qorx has two ways to start.
 
-## Qorx Void Desktop
+## Qorx Void
 
 Use Void when the work lives on your computer.
 
-You get a free 1-hour local demo. It is meant for the first real check: open a
-workspace, let Qorx index it, watch the monitor, and ask for cited proof.
+The first 24 hours are free and need no card. After that it is $5 a month, $30 a
+year or $50 once, plus tax. Open a workspace, let Qorx index it, and ask for cited
+proof.
 
 Good first jobs:
 
@@ -51,6 +52,6 @@ counters do not help your workflow, do not buy it.
 
 | If your context is mostly... | Start with |
 | --- | --- |
-| Local repos, notes, logs, policies, AI editor sessions | Qorx Void Desktop |
+| Local repos, notes, logs, policies, AI editor sessions | Qorx Void |
 | Hosted app traffic, bots, dashboards, n8n flows | Qorx Cloud API |
 | Both | Void first, then API after the local flow makes sense |

@@ -1,6 +1,6 @@
 name: qorx
 base: core24
-version: "1.0.7"
+version: "1.0.8"
 summary: Qorx agnostic language and runtime for local context resolution
 description: |
   Qorx is a provider-agnostic programming language and local runtime for context resolution.

@@ -1,5 +1,5 @@
 Name:           qorx
-Version:        1.0.7
+Version:        1.0.8
 Release:        1%{?dist}
 Summary:        Qorx agnostic language and runtime for local context resolution
 License:        AGPL-3.0-only
@@ -33,8 +33,8 @@ install -Dm644 LICENSE %{buildroot}%{_licensedir}/%{name}/LICENSE
 %license %{_licensedir}/%{name}/LICENSE
 
 %changelog
-* Wed Jul 22 2026 Marvin Sarreal Villanueva <marvin@orin.work> - 1.0.6-1
+* Wed Jul 22 2026 Marvin Sarreal Villanueva <marvin@idra-ai.com> - 1.0.6-1
 - Package the Qorx 1.0.6 language, compiler, and runtime.
 
-* Sat May 02 2026 Marvin Sarreal Villanueva <marvin@orin.work> - 1.0.3-1
+* Sat May 02 2026 Marvin Sarreal Villanueva <marvin@idra-ai.com> - 1.0.3-1
 - Package Qorx distribution release.

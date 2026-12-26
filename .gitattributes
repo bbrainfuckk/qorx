@@ -4,3 +4,5 @@
 *.jpeg binary
 *.gif binary
 *.ico binary
+*.mp4 binary
+examples/notes/* text eol=lf

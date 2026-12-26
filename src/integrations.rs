@@ -453,11 +453,8 @@ pub fn activate_enabled(paths: &AppPaths) -> Result<IntegrationReport> {
 fn install_runtime(paths: &AppPaths) -> Result<()> {
     let _ = install_autostart();
     let _ = set_user_env("QORX_GATEWAY", &local_base());
-    let _ = set_user_env("QORX_PROXY_MODE", "aim-proxy");
+    let _ = set_user_env("QORX_PROXY_MODE", "local");
     let _ = set_user_env("QORX_SHIMS", &paths.shim_dir.display().to_string());
-    let _ = crate::aim::resolve_aim_path().map(|path| {
-        let _ = set_user_env("QORX_AIM_PATH", &path.display().to_string());
-    });
     let _ = write_shims(paths);
     let _ = ensure_daemon_running();
     let _ = ensure_tray_running();

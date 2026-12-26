@@ -2,7 +2,7 @@
 
 Qorx is maintained by Marvin Sarreal Villanueva from Metro Manila.
 
-Project contact: marvin@orin.work. Alternate contact: msarvillan@gmail.com.
+Project contact: marvin@idra-ai.com. Alternate contact: msarvillan@gmail.com.
 
 The project is free software. The name, marks, `.qorx` source format, `.qorxb`
 bytecode format, and `qorx://` scheme identify the official project.

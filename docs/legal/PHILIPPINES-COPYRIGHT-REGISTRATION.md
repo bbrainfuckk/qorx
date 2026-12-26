@@ -25,7 +25,7 @@ Use this metadata consistently:
 - Author: Marvin Sarreal Villanueva
 - Copyright owner: Marvin Sarreal Villanueva
 - Location: Metro Manila, Philippines
-- Public contact: marvin@orin.work
+- Public contact: marvin@idra-ai.com
 - Alternate contact: msarvillan@gmail.com
 - Project title: Qorx
 - Article title: Qorx: A Language and Runtime for Local Context Resolution

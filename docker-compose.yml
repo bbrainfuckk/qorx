@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        QORX_VERSION: "1.0.7"
+        QORX_VERSION: "1.0.8"
     image: qorx:local
     environment:
       QORX_HOME: /data

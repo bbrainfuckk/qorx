@@ -103,8 +103,5 @@ These links describe the public compiler and systems references around the Qorx 
 
 ## Agent Context References
 
-- Kortex by Arjay, credited for helping shape the local-context direction behind Qorx: https://github.com/H4D3ZS/kortex
 - Gemini CLI: https://github.com/google-gemini/gemini-cli
 - Aider: https://github.com/Aider-AI/aider
-
-Kortex is credited for influence, not used as a dependency. Qorx is independently authored and uses a separate language, compiler/runtime design, quark and carrier model, benchmark record, product architecture, and implementation. Qorx does not copy, import, redistribute, or package Kortex source code in this public repository.
