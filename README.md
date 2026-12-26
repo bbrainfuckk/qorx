@@ -114,9 +114,22 @@ Restart the assistant and try *“Use Qorx to find where this app saves my chang
 
 ## Qorx Void
 
-<p align="center"><a href="https://qorx.idra-ai.com/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/app-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/assets/readme/app-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/app-dark.svg"><img src="docs/assets/readme/app.svg" width="100%" alt="Prefer a tray app? Qorx Void. Only $5 a month on Windows and Linux. 24 hours free, no card."></picture></a></p>
+<p align="center"><a href="https://qorx.idra-ai.com/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/app-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/assets/readme/app-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/app-dark.svg"><img src="docs/assets/readme/app.svg" width="100%" alt="More than one project? Qorx Void. Only $5 a month on Windows and Linux. 24 hours free, no card."></picture></a></p>
 
-[Qorx Void](https://qorx.idra-ai.com/) is the separate paid app. It keeps the project index current and lets your assistants share project notes. Try it free for 24 hours. The open-source CLI works on its own.
+The Qorx in this repository is free and works on its own, without an account. [Qorx Void](https://qorx.idra-ai.com/) is the paid app, and it does more:
+
+| | Free, this repository | Qorx Void, $5 a month |
+| --- | --- | --- |
+| Projects | One at a time | Up to 12 it finds by itself, plus any you add |
+| Search test | 5 of 31 answers found | 17 of 31 answers found |
+| Your assistant can | Search and cite lines | Also find who calls a function, read just one function, and keep its own notes |
+| Notes | One list for every project | Kept per project |
+| App window | No. A tray icon on Windows and a page in your browser | Yes, with today’s savings |
+| Runs on | Windows, macOS and Linux | Windows and Linux |
+
+Search test: 31 questions about Qorx’s own code, asked with `qorx squeeze` on the same files, with at most 900 tokens per answer. It’s a small test, so your project can differ.
+
+Try Void free for 24 hours, no card needed.
 
 [Get it for Windows](https://apps.microsoft.com/detail/9NDC66CH9VL8?mode=direct&cid=qorx_github_readme) · [Get it for Linux](https://qorx.idra-ai.com/downloads#linux) · [What’s open source](docs/VOID_BOUNDARY.md)
 

@@ -35,9 +35,8 @@ Main Void counters:
 - `provider_cache_usd_saved`
 - `total_estimated_usd_saved`
 
-Boundary: Void metrics are local runtime evidence. Starter includes 5,000
-Void/Cloud service requests, but local Qorx commands stay
-unmetered.
+Boundary: Void metrics are local runtime evidence. Local Qorx commands are not
+metered.
 
 ## Qorx API metrics
 
@@ -85,7 +84,7 @@ docs/benchmarks/live.md
 ```
 
 Boundary: CLI CE metrics are local, reproducible benchmark numbers. They are not
-provider invoice savings and they are not capped by Qorx Void Starter.
+provider invoice savings, and local commands have no cap.
 
 ## Product labels
 

@@ -375,3 +375,24 @@ fn sidecar_leaves_other_files_alone_and_a_damaged_one_stops_nothing() {
 
     let _ = fs::remove_dir_all(&root);
 }
+
+#[test]
+fn indexing_another_project_says_which_one_it_replaced() {
+    let root = unique_temp_dir();
+    let home = root.join("qorx-home");
+    for name in ["one", "two"] {
+        fs::create_dir_all(root.join(name)).expect("create project");
+        fs::write(root.join(name).join("notes.md"), "Invoices are rounded.").expect("write file");
+    }
+    let index = |name: &str| run_text(&["index", root.join(name).to_str().unwrap()], &home);
+    let one = format!("{}one.", std::path::MAIN_SEPARATOR);
+
+    assert!(!index("one").contains("Qorx Void"));
+    assert!(
+        !index("one").contains("Qorx Void"),
+        "the same project again"
+    );
+    let two = index("two");
+    assert!(two.contains(&one) && two.contains("Qorx Void"), "{two}");
+    let _ = fs::remove_dir_all(root);
+}

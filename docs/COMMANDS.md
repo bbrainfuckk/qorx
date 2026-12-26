@@ -48,7 +48,7 @@ Plain meaning:
 
 | Command | What it does |
 | --- | --- |
-| `qorx index <folder>` | Adds a folder to the local evidence index. |
+| `qorx index <folder>` | Builds the local evidence index for a folder. There is one index, so another folder replaces it. |
 | `qorx atlas` | Prints the readable workspace map. |
 | `qorx atlas query "question"` | Asks Atlas what local areas matter. |
 | `qorx atlas path <start> <end>` | Finds a route between two files. |

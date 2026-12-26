@@ -2371,6 +2371,8 @@ async fn async_main() -> Result<()> {
         }
         CommandKind::Index { path } => {
             let paths = AppPaths::resolve()?;
+            // There is one index file, so indexing another folder replaces the one before it.
+            let before = index::load_index(&paths.index_file).map(|old| old.root);
             let index = index::build_index(&path, &paths.index_file)?;
             let symbol_count: usize = index.atoms.iter().map(|atom| atom.symbols.len()).sum();
             let signal_count: u32 = index
@@ -2388,6 +2390,15 @@ async fn async_main() -> Result<()> {
                 signal_count,
                 index.vector_terms()
             );
+            if let Ok(before) = before {
+                if before != index.root {
+                    println!(
+                        "Qorx keeps one project at a time, so this replaced {}.",
+                        before.trim_start_matches(r"\\?\")
+                    );
+                    println!("Qorx Void keeps several ready: https://qorx.idra-ai.com/");
+                }
+            }
         }
         CommandKind::Run { provider, args } => {
             let code = cli::run_provider(&provider.to_lowercase(), args).await?;
