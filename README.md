@@ -1,16 +1,22 @@
-[![Qorx. Find the lines that matter. Watch a 33-second demo of a note that disappears on reload.](docs/assets/qorx-film.jpg)](https://bbrainfuckk.github.io/qorx/trailer.html?mix=4)
+<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/assets/readme/hero-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg"><img src="docs/assets/readme/hero.svg" width="100%" alt="Qorx. A stack of files. One useful line. Free and open source, with Rust inside."></picture></p>
+
+<p align="center"><a href="https://github.com/bbrainfuckk/qorx/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/get-dark.svg"><img src="docs/assets/readme/get.svg" height="46" alt="Download free"></picture></a> <a href="https://bbrainfuckk.github.io/qorx/trailer.html?mix=4"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/film-dark.svg"><img src="docs/assets/readme/film.svg" height="46" alt="Watch the 33-second film"></picture></a> <a href="https://qorx.idra-ai.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/void-dark.svg"><img src="docs/assets/readme/void.svg" height="46" alt="Get the app, $5 a month"></picture></a></p>
 
 # Qorx
 
-Qorx helps your coding assistant find the lines that explain a bug. It indexes your project on your computer and returns short excerpts with file names and line numbers you can check.
+Qorx helps your coding assistant find the lines that explain a bug. It indexes your project on your computer and returns short excerpts with file names and line numbers you can check. [Read the handbook](docs/index.md)
 
-**[Download the free CLI](https://github.com/bbrainfuckk/qorx/releases/latest)** · [Watch the 33-second demo](https://bbrainfuckk.github.io/qorx/trailer.html?mix=4) · [Read the handbook](docs/index.md) · [Qorx Void for Windows](https://qorx.idra-ai.com/)
+<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/ticker-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/assets/readme/ticker-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/ticker-dark.svg"><img src="docs/assets/readme/ticker.svg" width="100%" alt="Free and open source. Rust inside. Windows, macOS and Linux. Your index stays on your PC. No account. No API key. Cites file and line."></picture></p>
+
+<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/works-with-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/assets/readme/works-with-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/works-with-dark.svg"><img src="docs/assets/readme/works-with.svg" width="100%" alt="Works with Claude Code, Codex, OpenCode and Antigravity"></picture></p>
 
 > i kept hitting my limit on Claude Code and Codex. i'd paste one error and it would read the whole file again, when the answer was 3 lines.
 >
-> — Marvin Sarreal Villanueva, creator of Qorx
+> **Marvin Sarreal Villanueva**, creator of Qorx
 
 ## Install
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/h-install-dark.svg"><img src="docs/assets/readme/h-install.svg" height="58" alt=""></picture></p>
 
 Get **[Qorx CLI 1.0.8](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.8)** for Windows, macOS or Linux. Pick the archive for your processor, check its `.sha256` file, extract it and put the folder containing `qorx` on your `PATH`.
 
@@ -36,7 +42,21 @@ qorx --version
 
 ## Why does my note vanish on reload?
 
-Try the bug from the trailer. The [two-file example](examples/notes) saves “Call Sam at 4” and shows an empty note when you reload. You can investigate with the CLI alone. No account, model or API key is required.
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/h-note-dark.svg"><img src="docs/assets/readme/h-note.svg" height="58" alt=""></picture></p>
+
+The [two-file example](examples/notes) from the film saves “Call Sam at 4” and shows an empty note when you reload. Ask Qorx where the note is saved and loaded, and it returns four lines.
+
+<p align="center"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/excerpt-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/assets/readme/excerpt-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/excerpt-dark.svg"><img src="docs/assets/readme/excerpt.svg" width="100%" alt="The whole project is about 432 tokens. Qorx returns lines 1, 2, 5 and 6 of notes.js, about 79 tokens."></picture></p>
+
+[Line 2](examples/notes/notes.js#L2) saves the text under `"note"`. [Line 6](examples/notes/notes.js#L6) looks for `"draft"`. Qorx gives you the evidence. You or your assistant can make the fix.
+
+```diff
+-  return localStorage.getItem("draft") ?? "";
++  return localStorage.getItem("note") ?? "";
+```
+
+<details>
+<summary><b>Try it yourself.</b> No account, model or API key is required.</summary>
 
 From a scratch folder, clone this repository and enter it.
 
@@ -69,18 +89,15 @@ The first command maps the two files. The second asks for one matching excerpt w
 
 In a Windows x64 run with CLI 1.0.8, Qorx estimated **432 tokens indexed** and **79 tokens returned** including context formatting. These figures describe this example only. A model provider may count and bill tokens differently.
 
-[Line 2](examples/notes/notes.js#L2) saves the text under `"note"`. [Line 6](examples/notes/notes.js#L6) looks for `"draft"`. Qorx gives you the evidence. You or your assistant can make the fix.
-
-```diff
--  return localStorage.getItem("draft") ?? "";
-+  return localStorage.getItem("note") ?? "";
-```
-
 To check the change, run `python -m http.server 8080 --bind 127.0.0.1 --directory examples/notes` and open [the example](http://127.0.0.1:8080/) in a private window. Save a sample note, reload, edit line 6 and reload again. The original note should reappear. Press Ctrl+C to stop the server and close the demo terminal.
+
+</details>
 
 [Try 50 more questions with source citations](docs/FIELD_GUIDE.md)
 
 ## Connect it to your AI
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/h-connect-dark.svg"><img src="docs/assets/readme/h-connect.svg" height="58" alt=""></picture></p>
 
 In a new terminal, open your own project folder and run `qorx index .`. Pick **one** command for your assistant. It updates that tool’s local configuration.
 
@@ -95,11 +112,34 @@ Restart the assistant and try *“Use Qorx to find where this app saves my chang
 
 **What leaves your computer?** Indexing and `squeeze` run locally. A connected assistant may send the excerpts it receives to its model provider. [Read the privacy and security boundaries](docs/security-and-boundaries.md).
 
-## Qorx Void for Windows
+## Qorx Void
 
-Prefer a tray app? [Qorx Void](https://qorx.idra-ai.com/) keeps the project index current and lets your assistants share project notes. It’s a separate paid Windows app with a 24-hour trial. The open-source CLI works on its own.
+<p align="center"><a href="https://qorx.idra-ai.com/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/app-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/assets/readme/app-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/app-dark.svg"><img src="docs/assets/readme/app.svg" width="100%" alt="Prefer a tray app? Qorx Void. Only $5 a month on Windows and Linux. 24 hours free, no card."></picture></a></p>
 
-[Get Qorx Void from the Microsoft Store](https://apps.microsoft.com/detail/9NDC66CH9VL8?mode=direct&cid=qorx_github_readme) · [What’s open source](docs/VOID_BOUNDARY.md)
+[Qorx Void](https://qorx.idra-ai.com/) is the separate paid app. It keeps the project index current and lets your assistants share project notes. Try it free for 24 hours. The open-source CLI works on its own.
+
+[Get it for Windows](https://apps.microsoft.com/detail/9NDC66CH9VL8?mode=direct&cid=qorx_github_readme) · [Get it for Linux](https://qorx.idra-ai.com/downloads#linux) · [What’s open source](docs/VOID_BOUNDARY.md)
+
+## Papers and hackathons
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/h-papers-dark.svg"><img src="docs/assets/readme/h-papers.svg" height="58" alt=""></picture></p>
+
+Three preprints by Marvin Sarreal Villanueva. None has been peer reviewed.
+
+| Paper | What it covers |
+| --- | --- |
+| [Measuring Compact Local Evidence Carriers](https://doi.org/10.5281/zenodo.21739113) | How much text reaches the model? An audit of three Qorx runs. August 2026. |
+| [Qorx Local Context Resolution](https://doi.org/10.5281/zenodo.19953308) | How an agent can point to a file without sending the whole thing. May 2026. |
+| [Qvark](https://doi.org/10.6084/m9.figshare.32124841) | An earlier write-up: a local context gateway for large coding projects. April 2026. |
+
+Qorx Zero is a small separate version, built for four hackathons in July 2026.
+
+| Hackathon | Entry |
+| --- | --- |
+| AMD Developer Hackathon: ACT II | A question-routing agent. 78.9% accuracy in AMD’s scoring. |
+| OpenAI Build Week | [Code](https://github.com/bbrainfuckk/qorx-zero-build-week) · [Demo](https://qorx-zero-build-week.omniscius.workers.dev) · [Film](https://youtu.be/GBPWgpuye-Q) |
+| Qwen Cloud Global AI Hackathon | [Code](https://github.com/bbrainfuckk/qorx-zero-qwen-memory) |
+| NamasteDev Hackathon | [Code](https://github.com/bbrainfuckk/qorx-zero-namaste) · [Demo](https://bbrainfuckk.github.io/qorx-zero-namaste/) · [Film](https://youtu.be/NjWIGFTAFok) |
 
 ## Under the hood
 
