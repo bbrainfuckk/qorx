@@ -31,7 +31,7 @@ Do not copy, vendor, import, link, redistribute, or package another project's so
 
 Report security issues privately:
 
-- marvin@orin.work
+- marvin@idra-ai.com
 - msarvillan@gmail.com
 
 Do not open a public issue with sensitive information.

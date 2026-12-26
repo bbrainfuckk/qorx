@@ -5,7 +5,7 @@
   "description": "Qorx programming language, compiler, bytecode runtime, and local context resolver.",
   "author": {
     "name": "Marvin Sarreal Villanueva",
-    "email": "marvin@orin.work"
+    "email": "marvin@idra-ai.com"
   },
   "maintainers": [
     {

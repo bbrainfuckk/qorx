@@ -5,7 +5,7 @@ title: "Qorx: A Language and Runtime for Local Context Resolution"
 authors:
   - family-names: "Villanueva"
     given-names: "Marvin Sarreal"
-    email: "marvin@orin.work"
+    email: "marvin@idra-ai.com"
     affiliation: "Metro Manila, Philippines"
     orcid: "https://orcid.org/0009-0001-2017-5508"
 version: "1.0.8"
@@ -19,7 +19,7 @@ preferred-citation:
   authors:
     - family-names: "Villanueva"
       given-names: "Marvin Sarreal"
-      email: "marvin@orin.work"
+      email: "marvin@idra-ai.com"
       affiliation: "Metro Manila, Philippines"
       orcid: "https://orcid.org/0009-0001-2017-5508"
   year: 2026

@@ -1,7 +1,7 @@
 Source: qorx
 Section: devel
 Priority: optional
-Maintainer: Marvin Sarreal Villanueva <marvin@orin.work>
+Maintainer: Marvin Sarreal Villanueva <marvin@idra-ai.com>
 Build-Depends: debhelper-compat (= 13), cargo, rustc
 Standards-Version: 4.7.0
 Homepage: https://github.com/bbrainfuckk/qorx

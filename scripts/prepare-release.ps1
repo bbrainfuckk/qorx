@@ -161,14 +161,14 @@ function Set-RpmDebSnap([string]$PreviousVersion) {
   }
   if ($Version -ne $PreviousVersion) {
     Replace-RepoText "packaging\rpm\qorx.spec" '(?m)^\* .+ - [0-9][^-]+-1$' {
-      param($m) "* $($Today.ToString('ddd MMM dd yyyy', [Globalization.CultureInfo]::InvariantCulture)) Marvin Sarreal Villanueva <marvin@orin.work> - $Version-1"
+      param($m) "* $($Today.ToString('ddd MMM dd yyyy', [Globalization.CultureInfo]::InvariantCulture)) Marvin Sarreal Villanueva <marvin@idra-ai.com> - $Version-1"
     }
     $debian = @"
 qorx ($Version-1) unstable; urgency=medium
 
   * Package Qorx distribution release.
 
- -- Marvin Sarreal Villanueva <marvin@orin.work>  $DebianDate
+ -- Marvin Sarreal Villanueva <marvin@idra-ai.com>  $DebianDate
 "@
     Write-RepoText "packaging\debian\changelog" ($debian + "`n")
   }
