@@ -6,7 +6,7 @@ Each example gives you a developer question, an evidence query you can run, and 
 
 ## Set up the two repositories
 
-Install [Qorx CLI 1.0.7](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.7) and Git. The commands were verified with the public Windows x64 release. The same Git and Qorx commands are available for macOS and Linux. You only need the target source files, so there is no need to install Express or Click or configure an AI provider.
+Install [Qorx CLI 1.0.9](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.9) and Git. The commands were verified with the public Windows x64 release of 1.0.7. The same Git and Qorx commands are available for macOS and Linux. You only need the target source files, so there is no need to install Express or Click or configure an AI provider.
 
 From a scratch folder, clone and check out the pinned commits:
 

@@ -68,11 +68,10 @@ Version 1.0.6 carries the canonical Qorx language, compiler, and runtime:
 - Windows release build verification
 - package recipes for crates.io, npm, PyPI, AUR, Homebrew tap, and Scoop
 
-The current `1.0.6` line is source-first until the matching package pages
-and release assets are live:
+Install the current version from source:
 
 ```sh
-cargo install --git https://github.com/bbrainfuckk/qorx --tag v1.0.6 --locked qorx
+cargo install --git https://github.com/bbrainfuckk/qorx --tag v1.0.9 --locked qorx
 ```
 
 ## What needs review

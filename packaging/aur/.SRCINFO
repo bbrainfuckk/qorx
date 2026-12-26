@@ -8,6 +8,6 @@ pkgbase = qorx
 	license = AGPL-3.0-only
 	makedepends = rust
 	source = qorx-1.0.9.tar.gz::https://crates.io/api/v1/crates/qorx/1.0.9/download
-	sha256sums = SKIP
+	sha256sums = 1a17609b0802a4918a5d37973439a540d4d665905855c6ae4ceb6a1dc159ce7e
 
 pkgname = qorx
