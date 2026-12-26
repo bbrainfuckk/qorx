@@ -67,90 +67,6 @@ pub struct DriveHomeConfig {
     pub backing_dir: String,
 }
 
-#[cfg(test)]
-mod tests {
-    use std::path::PathBuf;
-
-    #[test]
-    fn qorx_home_wins_over_portable_marker() {
-        let selected = super::choose_data_dir(
-            PathBuf::from(r"C:\portable"),
-            Some(PathBuf::from(r"D:\QorxHome")),
-            true,
-            true,
-            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx"),
-        );
-
-        assert_eq!(selected, PathBuf::from(r"D:\QorxHome"));
-    }
-
-    #[test]
-    fn qorx_home_wins_over_saved_drive_home() {
-        let drive_home = super::DriveHomeConfig {
-            backend: "imdisk-vm".to_string(),
-            letter: "Q".to_string(),
-            size: "512M".to_string(),
-            home_dir: r"Q:\qorx-data".to_string(),
-            backing_dir: r"C:\Users\Example\AppData\Local\qorx".to_string(),
-        };
-        let selected = super::select_data_dir(
-            PathBuf::from(r"C:\portable"),
-            Some(PathBuf::from(r"D:\QorxHome")),
-            Some(&drive_home),
-            false,
-            false,
-            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx"),
-        );
-
-        assert_eq!(selected, PathBuf::from(r"D:\QorxHome"));
-    }
-
-    #[test]
-    fn portable_marker_keeps_data_next_to_exe() {
-        let selected = super::choose_data_dir(
-            PathBuf::from(r"C:\Tools\Qorx"),
-            None,
-            false,
-            true,
-            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx"),
-        );
-
-        assert_eq!(selected, PathBuf::from(r"C:\Tools\Qorx\qorx-data"));
-    }
-
-    #[test]
-    fn normal_mode_uses_platform_data_dir() {
-        let selected = super::choose_data_dir(
-            PathBuf::from(r"C:\Tools\Qorx"),
-            None,
-            false,
-            false,
-            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx"),
-        );
-
-        assert_eq!(
-            selected,
-            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx")
-        );
-    }
-
-    #[test]
-    fn gateway_base_uses_runtime_bind_without_stale_static_ports() {
-        assert_eq!(
-            super::gateway_base_from_bind("127.0.0.1:8765").unwrap(),
-            "http://127.0.0.1:8765"
-        );
-        assert_eq!(
-            super::gateway_base_from_bind("0.0.0.0:47187").unwrap(),
-            "http://127.0.0.1:47187"
-        );
-        assert_eq!(
-            super::gateway_base_from_bind("[::1]:47187").unwrap(),
-            "http://[::1]:47187"
-        );
-    }
-}
-
 impl AppPaths {
     pub fn resolve() -> Result<Self> {
         resolve_paths(true)
@@ -376,5 +292,89 @@ impl Default for ProxyConfig {
             gemini_upstream: env::var("QORX_GEMINI_UPSTREAM")
                 .unwrap_or_else(|_| "https://generativelanguage.googleapis.com".to_string()),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    #[test]
+    fn qorx_home_wins_over_portable_marker() {
+        let selected = super::choose_data_dir(
+            PathBuf::from(r"C:\portable"),
+            Some(PathBuf::from(r"D:\QorxHome")),
+            true,
+            true,
+            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx"),
+        );
+
+        assert_eq!(selected, PathBuf::from(r"D:\QorxHome"));
+    }
+
+    #[test]
+    fn qorx_home_wins_over_saved_drive_home() {
+        let drive_home = super::DriveHomeConfig {
+            backend: "imdisk-vm".to_string(),
+            letter: "Q".to_string(),
+            size: "512M".to_string(),
+            home_dir: r"Q:\qorx-data".to_string(),
+            backing_dir: r"C:\Users\Example\AppData\Local\qorx".to_string(),
+        };
+        let selected = super::select_data_dir(
+            PathBuf::from(r"C:\portable"),
+            Some(PathBuf::from(r"D:\QorxHome")),
+            Some(&drive_home),
+            false,
+            false,
+            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx"),
+        );
+
+        assert_eq!(selected, PathBuf::from(r"D:\QorxHome"));
+    }
+
+    #[test]
+    fn portable_marker_keeps_data_next_to_exe() {
+        let selected = super::choose_data_dir(
+            PathBuf::from(r"C:\Tools\Qorx"),
+            None,
+            false,
+            true,
+            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx"),
+        );
+
+        assert_eq!(selected, PathBuf::from(r"C:\Tools\Qorx\qorx-data"));
+    }
+
+    #[test]
+    fn normal_mode_uses_platform_data_dir() {
+        let selected = super::choose_data_dir(
+            PathBuf::from(r"C:\Tools\Qorx"),
+            None,
+            false,
+            false,
+            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx"),
+        );
+
+        assert_eq!(
+            selected,
+            PathBuf::from(r"C:\Users\Example\AppData\Local\qorx")
+        );
+    }
+
+    #[test]
+    fn gateway_base_uses_runtime_bind_without_stale_static_ports() {
+        assert_eq!(
+            super::gateway_base_from_bind("127.0.0.1:8765").unwrap(),
+            "http://127.0.0.1:8765"
+        );
+        assert_eq!(
+            super::gateway_base_from_bind("0.0.0.0:47187").unwrap(),
+            "http://127.0.0.1:47187"
+        );
+        assert_eq!(
+            super::gateway_base_from_bind("[::1]:47187").unwrap(),
+            "http://[::1]:47187"
+        );
     }
 }
