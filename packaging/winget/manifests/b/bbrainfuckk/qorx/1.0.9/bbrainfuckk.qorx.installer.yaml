@@ -8,6 +8,6 @@ NestedInstallerFiles:
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/bbrainfuckk/qorx/releases/download/v1.0.9/qorx-v1.0.9-windows-x64.zip
-    InstallerSha256: REPLACE_WITH_WINDOWS_ZIP_SHA256
+    InstallerSha256: 75975C206C579CA1D875EA57A64B595A3D28D684F42761C92DFCB32B0B60B99F
 ManifestType: installer
 ManifestVersion: 1.9.0
