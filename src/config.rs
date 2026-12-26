@@ -199,7 +199,7 @@ pub fn portable_report(paths: &AppPaths) -> Result<PortableReport> {
             "Windows optional persistent drive letter: qorx drive init --letter Q maps \"{}\"",
             paths.data_dir.display()
         ),
-        boundary: "The portable exe contains the Qorx controller, proxy, AIM reader, cache, indexer, and provenance logic. A true RAM-backed Q: drive still requires a separate Windows RAM-disk runtime such as ImDisk today or a future signed qorxram.sys driver; the exe will not fake RAM with subst.".to_string(),
+        boundary: "The portable exe contains the Qorx controller, proxy, sidecar reader, cache, indexer, and provenance logic. A true RAM-backed Q: drive still requires a separate Windows RAM-disk runtime such as ImDisk today or a future signed qorxram.sys driver; the exe will not fake RAM with subst.".to_string(),
     })
 }
 

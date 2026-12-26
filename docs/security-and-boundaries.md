@@ -25,9 +25,7 @@ Before publishing public changes, check that the branch contains only documentat
 
 Public credits name projects that influenced Qorx or provide useful public reference points. A credit is not a claim that Qorx copies, imports, redistributes, packages, or relicenses another project's code.
 
-Kortex by Arjay is credited for helping shape the local-context direction behind Qorx. This is an attribution, not a dependency. Qorx is independently authored and uses a separate product architecture and implementation.
-
-Do not copy, vendor, import, link, redistribute, or package Kortex source code into Qorx unless the owner gives written permission or the applicable license requirements are met.
+Do not copy, vendor, import, link, redistribute, or package another project's source code into Qorx unless the owner gives written permission or the applicable license requirements are met.
 
 ## Reporting
 

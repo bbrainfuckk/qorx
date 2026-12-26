@@ -1,6 +1,5 @@
 mod a2a;
 mod adapters;
-mod aim;
 mod atlas;
 mod b2c_quant;
 mod cache_plan;
@@ -37,6 +36,7 @@ mod response_cache;
 mod security;
 mod session;
 mod share;
+mod sidecar;
 mod skills;
 mod squeeze;
 mod stats;
@@ -350,8 +350,12 @@ enum CommandKind {
     Adapters,
     /// Print the scientific boundary and evidence notes.
     Science,
-    /// Inspect AIM-compatible local context.
-    Aim,
+    /// Check the sidecar in use, or save your notes to a new one for another computer.
+    Sidecar {
+        /// Write your saved notes and a few project facts to this file.
+        #[arg(long, value_name = "FILE")]
+        save: Option<PathBuf>,
+    },
     /// Security attest and verify commands.
     Security {
         #[command(subcommand)]
@@ -741,7 +745,7 @@ enum CapsuleAction {
         #[arg(long)]
         include_memory: bool,
         #[arg(long)]
-        include_aim: bool,
+        include_sidecar: bool,
         #[arg(long)]
         include_sensitive: bool,
         #[arg(long = "max-files")]
@@ -1306,7 +1310,7 @@ async fn async_main() -> Result<()> {
                     &path,
                     capsule::CapsuleCreateOptions {
                         include_memory: true,
-                        include_aim: true,
+                        include_sidecar: true,
                         include_sensitive: false,
                         max_files: Some(1_000),
                     },
@@ -1332,7 +1336,7 @@ async fn async_main() -> Result<()> {
                     &paths,
                     capsule::CapsuleCreateOptions {
                         include_memory: true,
-                        include_aim: true,
+                        include_sidecar: true,
                         include_sensitive: false,
                         max_files: Some(1_000),
                     },
@@ -1917,11 +1921,13 @@ async fn async_main() -> Result<()> {
                 serde_json::to_string_pretty(&adapters::science_report())?
             );
         }
-        CommandKind::Aim => {
-            println!(
-                "{}",
-                serde_json::to_string_pretty(&aim::inspect_default()?)?
-            );
+        CommandKind::Sidecar { save } => {
+            let paths = AppPaths::resolve()?;
+            let report = match save {
+                Some(out) => sidecar::save(&paths, &out)?,
+                None => sidecar::inspect(&paths),
+            };
+            println!("{}", serde_json::to_string_pretty(&report)?);
         }
         CommandKind::Security { action } => {
             let paths = AppPaths::resolve()?;
@@ -2123,7 +2129,7 @@ async fn async_main() -> Result<()> {
                         &paths,
                         capsule::CapsuleCreateOptions {
                             include_memory: true,
-                            include_aim: true,
+                            include_sidecar: true,
                             include_sensitive: false,
                             max_files,
                         },
@@ -2141,7 +2147,7 @@ async fn async_main() -> Result<()> {
                 CapsuleAction::Create {
                     path,
                     include_memory,
-                    include_aim,
+                    include_sidecar,
                     include_sensitive,
                     max_files,
                     block,
@@ -2151,7 +2157,7 @@ async fn async_main() -> Result<()> {
                         &path,
                         capsule::CapsuleCreateOptions {
                             include_memory,
-                            include_aim,
+                            include_sidecar,
                             include_sensitive,
                             max_files,
                         },

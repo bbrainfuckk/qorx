@@ -53,7 +53,7 @@ pub fn build_report(
         local_tokens,
         sent_tokens,
         tokens_avoided,
-        reduction_x: (sent_tokens > 0).then(|| local_tokens as f64 / sent_tokens as f64),
+        reduction_x: (sent_tokens > 0).then_some(local_tokens as f64 / sent_tokens as f64),
         token_counts_source: "user_supplied".to_string(),
         factors,
         scenario: EnvironmentalScenario {

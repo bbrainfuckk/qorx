@@ -91,6 +91,13 @@ qorx ground "version proof" --answer "Qorx is on 1.0.6."
 | `qorx context expand <handle>` | Expands a supported local handle. |
 | `qorx context fault "query" --handle <handle>` | Pulls proof for a specific query. |
 | `qorx capsule create <folder> --block` | Creates a portable project capsule. |
+| `qorx sidecar --save notes.pb` | Saves your notes and a few project facts to one file. |
+| `qorx sidecar` | Checks the sidecar in use and shows where Qorx looks for it. |
+| `qorx capsule create <folder> --include-sidecar --block` | Adds the notes in that sidecar to a capsule. |
+
+To take your notes to another computer, save a sidecar and copy it there. Put it
+where `qorx sidecar` looks, or set `QORX_SIDECAR_PATH` to the file. Answers that
+use one of its notes show `qorx-sidecar/` as the source.
 
 Boundary:
 
@@ -98,6 +105,9 @@ Boundary:
 - The local runtime must resolve it.
 - If the local index cannot prove the claim, Qorx should refuse or mark it
   unsupported.
+- A sidecar holds your notes word for word. Give it only to people who may read
+  them.
+- A damaged sidecar is reported and skipped. The capsule still loads.
 
 ## Runtime And State
 

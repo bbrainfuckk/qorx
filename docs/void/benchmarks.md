@@ -86,7 +86,7 @@ and does not establish superior answer quality.
 The value of the published board is transparency: it shows what each number
 means and where a fairer head-to-head test still needs to be run.
 
-## Reviewed reference landscape: 60 items
+## Reviewed reference landscape: 59 items
 
 This registry records the wider field reviewed for Qorx. It is not a
 leaderboard. The category labels prevent a benchmark, protocol, model-side
@@ -113,62 +113,61 @@ operation as Qorx.
 | 14 | [MInference](https://arxiv.org/abs/2407.02490) | Long-context model inference |
 | 15 | [QVCache](https://arxiv.org/abs/2602.02057) | Query-vector cache, not prompt compression |
 
-### Memory and retrieval research (16–35)
+### Memory and retrieval research (16–34)
 
 | # | Reference | Scope |
 | ---: | --- | --- |
-| 16 | [Kortex by Arjay](https://github.com/H4D3ZS/kortex) | Early local-context inspiration; not a dependency |
-| 17 | [ReACC](https://aclanthology.org/2022.acl-long.431/) | Retrieval-augmented code completion |
-| 18 | [GraphCoder](https://arxiv.org/abs/2406.07003) | Graph-based repository context |
-| 19 | [GraphRAG survey](https://arxiv.org/abs/2501.00309) | Graph retrieval taxonomy |
-| 20 | [GraphRAG-R1](https://arxiv.org/abs/2507.23581) | Process-constrained graph retrieval |
-| 21 | [MMGraphRAG](https://arxiv.org/abs/2507.20804) | Multimodal graph retrieval |
-| 22 | [MegaRAG](https://arxiv.org/abs/2512.20626) | Multimodal knowledge-graph RAG |
-| 23 | [M³KG-RAG](https://arxiv.org/abs/2512.20136) | Multi-hop multimodal graph RAG |
-| 24 | [Codebase-Memory](https://arxiv.org/abs/2603.27277) | Persistent repository knowledge graph |
-| 25 | [AtomMem](https://arxiv.org/abs/2601.08323) | Learned atomic memory operations |
-| 26 | [AgeMem](https://arxiv.org/abs/2601.01885) | Unified long- and short-term agent memory |
-| 27 | [Titans](https://arxiv.org/abs/2501.00663) | Model-side neural long-term memory |
-| 28 | [TokMem](https://arxiv.org/abs/2510.00444) | One-token learned procedural memory |
-| 29 | [Structural Memory](https://arxiv.org/abs/2412.15266) | Agent memory structures and retrieval |
-| 30 | [H-MEM](https://arxiv.org/abs/2507.22925) | Hierarchical agent memory |
-| 31 | [HiMem](https://arxiv.org/abs/2601.06377) | Hierarchical long-horizon memory |
-| 32 | [TierMem](https://arxiv.org/abs/2602.17913) | Provenance-aware tiered memory |
-| 33 | [GAM](https://arxiv.org/abs/2604.12285) | Hierarchical graph-based agent memory |
-| 34 | [RAGCache](https://arxiv.org/abs/2404.12457) | RAG intermediate-state caching |
-| 35 | [Cache-Craft](https://arxiv.org/abs/2502.15734) | Reusable RAG chunk KV caches |
+| 16 | [ReACC](https://aclanthology.org/2022.acl-long.431/) | Retrieval-augmented code completion |
+| 17 | [GraphCoder](https://arxiv.org/abs/2406.07003) | Graph-based repository context |
+| 18 | [GraphRAG survey](https://arxiv.org/abs/2501.00309) | Graph retrieval taxonomy |
+| 19 | [GraphRAG-R1](https://arxiv.org/abs/2507.23581) | Process-constrained graph retrieval |
+| 20 | [MMGraphRAG](https://arxiv.org/abs/2507.20804) | Multimodal graph retrieval |
+| 21 | [MegaRAG](https://arxiv.org/abs/2512.20626) | Multimodal knowledge-graph RAG |
+| 22 | [M³KG-RAG](https://arxiv.org/abs/2512.20136) | Multi-hop multimodal graph RAG |
+| 23 | [Codebase-Memory](https://arxiv.org/abs/2603.27277) | Persistent repository knowledge graph |
+| 24 | [AtomMem](https://arxiv.org/abs/2601.08323) | Learned atomic memory operations |
+| 25 | [AgeMem](https://arxiv.org/abs/2601.01885) | Unified long- and short-term agent memory |
+| 26 | [Titans](https://arxiv.org/abs/2501.00663) | Model-side neural long-term memory |
+| 27 | [TokMem](https://arxiv.org/abs/2510.00444) | One-token learned procedural memory |
+| 28 | [Structural Memory](https://arxiv.org/abs/2412.15266) | Agent memory structures and retrieval |
+| 29 | [H-MEM](https://arxiv.org/abs/2507.22925) | Hierarchical agent memory |
+| 30 | [HiMem](https://arxiv.org/abs/2601.06377) | Hierarchical long-horizon memory |
+| 31 | [TierMem](https://arxiv.org/abs/2602.17913) | Provenance-aware tiered memory |
+| 32 | [GAM](https://arxiv.org/abs/2604.12285) | Hierarchical graph-based agent memory |
+| 33 | [RAGCache](https://arxiv.org/abs/2404.12457) | RAG intermediate-state caching |
+| 34 | [Cache-Craft](https://arxiv.org/abs/2502.15734) | Reusable RAG chunk KV caches |
 
-### Evaluation sets and benchmarks (36–50)
-
-| # | Reference | Scope |
-| ---: | --- | --- |
-| 36 | [BEIR](https://github.com/beir-cellar/beir) | Heterogeneous information retrieval |
-| 37 | [MTEB](https://github.com/embeddings-benchmark/mteb) | Text embedding evaluation |
-| 38 | [RULER](https://github.com/NVIDIA/RULER) | Long-context model evaluation |
-| 39 | [LongBench](https://github.com/THUDM/LongBench) | Long-context understanding |
-| 40 | [SWE-bench](https://github.com/SWE-bench/SWE-bench) | Repository issue resolution |
-| 41 | [SWE-agent](https://github.com/SWE-agent/SWE-agent) | Agent system and evaluation harness |
-| 42 | [CodeSearchNet](https://github.com/github/CodeSearchNet) | Semantic code retrieval |
-| 43 | [Terminal-Bench](https://github.com/laude-institute/terminal-bench) | Terminal-agent task evaluation |
-| 44 | [OSWorld](https://github.com/xlang-ai/OSWorld) | Computer-use agent evaluation |
-| 45 | [GDPval](https://openai.com/index/gdpval/) | Economically valuable task evaluation |
-| 46 | [FEVER](https://fever.ai/) | Fact extraction and verification |
-| 47 | [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/) | Answerable and unanswerable QA |
-| 48 | [HotpotQA](https://hotpotqa.github.io/) | Multi-hop question answering |
-| 49 | [Needle In A Haystack](https://github.com/gkamradt/LLMTest_NeedleInAHaystack) | Long-context recall probe |
-| 50 | [RAGChecker](https://arxiv.org/abs/2408.08067) | RAG evaluation framework |
-
-### Adjacent protocols and infrastructure (51–60)
+### Evaluation sets and benchmarks (35–49)
 
 | # | Reference | Scope |
 | ---: | --- | --- |
-| 51 | [Model Context Protocol](https://modelcontextprotocol.io/) | Tool and context interoperability protocol |
-| 52 | [Claude Code memory](https://docs.anthropic.com/en/docs/claude-code/memory) | Agent instruction and memory files |
-| 53 | [Gemini CLI `GEMINI.md`](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | Hierarchical agent context files |
-| 54 | [Cursor codebase indexing](https://docs.cursor.com/context/codebase-indexing) | Hosted codebase index |
-| 55 | [LlamaIndex](https://docs.llamaindex.ai/) | Data and RAG framework |
-| 56 | [Haystack](https://docs.haystack.deepset.ai/) | RAG and agent framework |
-| 57 | [LangGraph](https://langchain-ai.github.io/langgraph/) | Stateful agent orchestration |
-| 58 | [Pinecone](https://docs.pinecone.io/) | Managed vector database |
-| 59 | [Qdrant](https://qdrant.tech/documentation/) | Vector database |
-| 60 | [Weaviate](https://docs.weaviate.io/) | Vector database and retrieval platform |
+| 35 | [BEIR](https://github.com/beir-cellar/beir) | Heterogeneous information retrieval |
+| 36 | [MTEB](https://github.com/embeddings-benchmark/mteb) | Text embedding evaluation |
+| 37 | [RULER](https://github.com/NVIDIA/RULER) | Long-context model evaluation |
+| 38 | [LongBench](https://github.com/THUDM/LongBench) | Long-context understanding |
+| 39 | [SWE-bench](https://github.com/SWE-bench/SWE-bench) | Repository issue resolution |
+| 40 | [SWE-agent](https://github.com/SWE-agent/SWE-agent) | Agent system and evaluation harness |
+| 41 | [CodeSearchNet](https://github.com/github/CodeSearchNet) | Semantic code retrieval |
+| 42 | [Terminal-Bench](https://github.com/laude-institute/terminal-bench) | Terminal-agent task evaluation |
+| 43 | [OSWorld](https://github.com/xlang-ai/OSWorld) | Computer-use agent evaluation |
+| 44 | [GDPval](https://openai.com/index/gdpval/) | Economically valuable task evaluation |
+| 45 | [FEVER](https://fever.ai/) | Fact extraction and verification |
+| 46 | [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/) | Answerable and unanswerable QA |
+| 47 | [HotpotQA](https://hotpotqa.github.io/) | Multi-hop question answering |
+| 48 | [Needle In A Haystack](https://github.com/gkamradt/LLMTest_NeedleInAHaystack) | Long-context recall probe |
+| 49 | [RAGChecker](https://arxiv.org/abs/2408.08067) | RAG evaluation framework |
+
+### Adjacent protocols and infrastructure (50–59)
+
+| # | Reference | Scope |
+| ---: | --- | --- |
+| 50 | [Model Context Protocol](https://modelcontextprotocol.io/) | Tool and context interoperability protocol |
+| 51 | [Claude Code memory](https://docs.anthropic.com/en/docs/claude-code/memory) | Agent instruction and memory files |
+| 52 | [Gemini CLI `GEMINI.md`](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | Hierarchical agent context files |
+| 53 | [Cursor codebase indexing](https://docs.cursor.com/context/codebase-indexing) | Hosted codebase index |
+| 54 | [LlamaIndex](https://docs.llamaindex.ai/) | Data and RAG framework |
+| 55 | [Haystack](https://docs.haystack.deepset.ai/) | RAG and agent framework |
+| 56 | [LangGraph](https://langchain-ai.github.io/langgraph/) | Stateful agent orchestration |
+| 57 | [Pinecone](https://docs.pinecone.io/) | Managed vector database |
+| 58 | [Qdrant](https://qdrant.tech/documentation/) | Vector database |
+| 59 | [Weaviate](https://docs.weaviate.io/) | Vector database and retrieval platform |

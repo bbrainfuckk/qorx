@@ -77,7 +77,7 @@ reference.
 | `qorx marvin` | Backward-compatible owner shortcut for compact agent context. |
 | `qorx a2a` | Produce agent-to-agent cards and task helpers. |
 | `qorx cosmos` | Report compatibility state for older local data. |
-| `qorx aim` | Inspect AIM-compatible local context. |
+| `qorx sidecar` | Check the sidecar in use, or save your notes and project facts to a new one. |
 
 ## CLI: language and compiler
 

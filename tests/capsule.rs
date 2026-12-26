@@ -20,11 +20,11 @@ fn unique_temp_dir() -> PathBuf {
     ))
 }
 
-fn run_json(args: &[&str], qorx_home: &Path, aim_path: Option<&Path>) -> serde_json::Value {
+fn run_json(args: &[&str], qorx_home: &Path, sidecar: Option<&Path>) -> serde_json::Value {
     let mut command = Command::new(env!("CARGO_BIN_EXE_qorx"));
     command.args(args).env("QORX_HOME", qorx_home);
-    if let Some(path) = aim_path {
-        command.env("QORX_AIM_PATH", path);
+    if let Some(path) = sidecar {
+        command.env("QORX_SIDECAR_PATH", path);
     }
     let output = command
         .output()
@@ -84,7 +84,7 @@ fn run_json_in_dir(args: &[&str], qorx_home: &Path, cwd: &Path, home: &Path) -> 
 }
 
 #[test]
-fn capsule_points_to_folder_memory_and_aim_with_tiny_prompt() {
+fn capsule_points_to_folder_memory_and_sidecar_with_tiny_prompt() {
     let root = unique_temp_dir();
     let qorx_home = root.join("qorx-home");
     let brain = root.join("brain");
@@ -103,12 +103,26 @@ fn capsule_points_to_folder_memory_and_aim_with_tiny_prompt() {
         "superhidden credential should never appear in the default capsule index",
     )
     .expect("write secret note");
-    let aim_path = root.join("memory.aim");
-    fs::write(
-        &aim_path,
-        br#"AIMTTT{"chunks":7,"files":3,"mode":"local-sidecar","source":"capsule-test","workspace_root":"C:\\capsule-brain","tensor_dim":1536,"type":"qorx_aim_sidecar","version":"2026.1"}payload"#,
-    )
-    .expect("write aim");
+    // A note saved on one computer, carried to this one in a sidecar.
+    let other_computer = root.join("other-computer");
+    let sidecar = root.join("notes-to-go.pb");
+    let _ = run_json(
+        &[
+            "memory",
+            "create",
+            "decision",
+            "Invoices are rounded on every line, never on the total.",
+        ],
+        &other_computer,
+        None,
+    );
+    let saved = run_json(
+        &["sidecar", "--save", sidecar.to_str().unwrap()],
+        &other_computer,
+        None,
+    );
+    assert_eq!(saved["found"], true);
+    assert_eq!(saved["metadata"]["notes"], 1);
 
     let memory = run_json(
         &[
@@ -128,12 +142,12 @@ fn capsule_points_to_folder_memory_and_aim_with_tiny_prompt() {
             "create",
             brain.to_str().unwrap(),
             "--include-memory",
-            "--include-aim",
+            "--include-sidecar",
             "--max-files",
             "64",
         ],
         &qorx_home,
-        Some(&aim_path),
+        Some(&sidecar),
     );
     assert_eq!(capsule["schema"], "qorx.capsule.v1");
     assert!(capsule["handle"].as_str().unwrap().starts_with("qorx://c/"));
@@ -182,17 +196,17 @@ fn capsule_points_to_folder_memory_and_aim_with_tiny_prompt() {
         .iter()
         .any(|item| item["path"].as_str().unwrap().starts_with("qorx-memory/")));
 
-    let aim_supported = run_json(
-        &["capsule", "strict-answer", "local sidecar capsule-test"],
+    let carried = run_json(
+        &["capsule", "strict-answer", "invoices rounded every line"],
         &qorx_home,
         None,
     );
-    assert_ne!(aim_supported["answer"]["coverage"], "not_found");
-    assert!(aim_supported["answer"]["evidence"]
+    assert_ne!(carried["answer"]["coverage"], "not_found");
+    assert!(carried["answer"]["evidence"]
         .as_array()
         .unwrap()
         .iter()
-        .any(|item| item["path"].as_str().unwrap() == "qorx-sidecar/metadata.json"));
+        .any(|item| item["path"].as_str().unwrap().starts_with("qorx-sidecar/")));
 
     let missing = run_json(
         &["capsule", "strict-answer", "superhidden credential"],
@@ -256,7 +270,7 @@ fn bootstrap_loads_cosmos_capsule_for_selected_folder_without_provider_calls() {
 }
 
 #[test]
-fn capsule_handle_is_stable_for_same_folder_memory_and_aim() {
+fn capsule_handle_is_stable_for_same_folder_memory_and_sidecar() {
     let root = unique_temp_dir();
     let qorx_home = root.join("qorx-home");
     let project = root.join("project");
@@ -267,12 +281,6 @@ fn capsule_handle_is_stable_for_same_folder_memory_and_aim() {
         "Stable capsule handles are required so warmed cache and pointer reuse can work.",
     )
     .expect("write notes");
-    let aim_path = root.join("memory.aim");
-    fs::write(
-        &aim_path,
-        br#"AIMTTT{"chunks":1,"files":1,"mode":"local-sidecar","source":"stable-capsule","workspace_root":"C:\\stable","tensor_dim":128,"type":"qorx_aim_sidecar","version":"2026.1"}payload"#,
-    )
-    .expect("write aim");
 
     let _ = run_json(
         &[
@@ -284,6 +292,12 @@ fn capsule_handle_is_stable_for_same_folder_memory_and_aim() {
         &qorx_home,
         None,
     );
+    let sidecar = root.join("sidecar.pb");
+    let _ = run_json(
+        &["sidecar", "--save", sidecar.to_str().unwrap()],
+        &qorx_home,
+        None,
+    );
 
     let first = run_json(
         &[
@@ -291,10 +305,10 @@ fn capsule_handle_is_stable_for_same_folder_memory_and_aim() {
             "create",
             project.to_str().unwrap(),
             "--include-memory",
-            "--include-aim",
+            "--include-sidecar",
         ],
         &qorx_home,
-        Some(&aim_path),
+        Some(&sidecar),
     );
     let second = run_json(
         &[
@@ -302,14 +316,62 @@ fn capsule_handle_is_stable_for_same_folder_memory_and_aim() {
             "create",
             project.to_str().unwrap(),
             "--include-memory",
-            "--include-aim",
+            "--include-sidecar",
         ],
         &qorx_home,
-        Some(&aim_path),
+        Some(&sidecar),
     );
 
     assert_eq!(first["handle"], second["handle"]);
     assert_eq!(first["index_sha256"], second["index_sha256"]);
+    // The note is saved here and in the sidecar too. It counts once, so the sidecar adds only its facts.
+    assert_eq!(first["sources"][1]["quarks"], 1);
+    assert_eq!(first["sources"][2]["quarks"], 1);
+
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn sidecar_leaves_other_files_alone_and_a_damaged_one_stops_nothing() {
+    let root = unique_temp_dir();
+    let qorx_home = root.join("qorx-home");
+    let project = root.join("project");
+    fs::create_dir_all(&project).expect("create project");
+    fs::write(project.join("notes.md"), "This project still loads.").expect("write notes");
+    let file = root.join("thesis.txt");
+    fs::write(&file, "not a sidecar").expect("write other file");
+
+    let refusal = |out: &Path| {
+        let output = Command::new(env!("CARGO_BIN_EXE_qorx"))
+            .args(["sidecar", "--save", out.to_str().unwrap()])
+            .env("QORX_HOME", &qorx_home)
+            .output()
+            .expect("run qorx sidecar");
+        assert!(!output.status.success());
+        String::from_utf8_lossy(&output.stderr).into_owned()
+    };
+    assert!(refusal(&file).contains("left alone"));
+    assert_eq!(fs::read_to_string(&file).unwrap(), "not a sidecar");
+    let empty = root.join("empty.pb");
+    assert!(refusal(&empty).contains("no notes"));
+    assert!(!empty.exists());
+
+    let report = run_json(&["sidecar"], &qorx_home, Some(&file));
+    assert_eq!(report["found"], true);
+    assert!(report["problem"].is_string());
+
+    let capsule = run_json(
+        &[
+            "capsule",
+            "create",
+            project.to_str().unwrap(),
+            "--include-sidecar",
+        ],
+        &qorx_home,
+        Some(&file),
+    );
+    assert_eq!(capsule["sources"][1]["included"], false);
+    assert_eq!(capsule["sources"][1]["note"], report["problem"]);
 
     let _ = fs::remove_dir_all(&root);
 }
