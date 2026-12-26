@@ -4,5 +4,7 @@
 *.jpeg binary
 *.gif binary
 *.ico binary
+packaging/**/PKGBUILD text eol=lf
+packaging/aur/.SRCINFO text eol=lf
 *.mp4 binary
 examples/notes/* text eol=lf
