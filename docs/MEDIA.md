@@ -15,7 +15,7 @@ The [earlier three-minute film](https://youtu.be/FZGEr7GXuTI) introduces Qorx Vo
 
 ## Summary
 
-Qorx 1.0.8 is a provider-agnostic programming language, compiler, portable bytecode
+Qorx 1.0.9 is a provider-agnostic programming language, compiler, portable bytecode
 runtime, and local context resolver. It defines `.qorx` source, compiled
 `.qorxb` bytecode, and `qorx://` handles.
 
@@ -30,7 +30,7 @@ and has a resolver available.
 | Project | Qorx |
 | Creator | Marvin Sarreal Villanueva |
 | Location | Metro Manila |
-| Current public version | 1.0.8 |
+| Current public version | 1.0.9 |
 | Initial public release line | May 1, 2026 |
 | Compiler bootstrap | Rust |
 | Self-hosted status | Not yet proven; see `SELF_HOSTING.md` |
@@ -44,7 +44,7 @@ and has a resolver available.
 
 ## Install surfaces
 
-The [1.0.8 release](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.8) includes Windows, macOS and Linux builds for x64 and ARM64, with SHA-256 checksums. Registry versions can differ.
+The [1.0.9 release](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.9) includes Windows, macOS and Linux builds for x64 and ARM64, with SHA-256 checksums. Registry versions can differ.
 
 - Source: https://github.com/bbrainfuckk/qorx
 - Crates.io package page: https://crates.io/crates/qorx

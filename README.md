@@ -18,7 +18,7 @@ Qorx helps your coding assistant find the lines that explain a bug. It indexes y
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/h-install-dark.svg"><img src="docs/assets/readme/h-install.svg" height="58" alt=""></picture></p>
 
-Get **[Qorx CLI 1.0.8](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.8)** for Windows, macOS or Linux. Pick the archive for your processor, check its `.sha256` file, extract it and put the folder containing `qorx` on your `PATH`.
+Get **[Qorx CLI 1.0.9](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.9)** for Windows, macOS or Linux. Pick the archive for your processor, check its `.sha256` file, extract it and put the folder containing `qorx` on your `PATH`.
 
 On Windows with [Scoop](https://scoop.sh), run
 
@@ -32,13 +32,13 @@ qorx --version
 <summary>Build from the release tag with Rust</summary>
 
 ```sh
-cargo install --git https://github.com/bbrainfuckk/qorx --tag v1.0.8 --locked qorx
+cargo install --git https://github.com/bbrainfuckk/qorx --tag v1.0.9 --locked qorx
 qorx --version
 ```
 
 </details>
 
-[All installation options](docs/INSTALL.md) · [What changed in 1.0.8](docs/releases/v1.0.8.md)
+[All installation options](docs/INSTALL.md) · [What changed in 1.0.9](docs/releases/v1.0.9.md)
 
 ## Why does my note vanish on reload?
 

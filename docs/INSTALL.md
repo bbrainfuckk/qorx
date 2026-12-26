@@ -8,11 +8,11 @@ command tree and `qorx man` for the manual.
 
 ## Source
 
-This is the `1.0.8` source install. Ready-made downloads for Windows, Linux and macOS
-(x64 and ARM64) are on the [1.0.8 release](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.8).
+This is the `1.0.9` source install. Ready-made downloads for Windows, Linux and macOS
+(x64 and ARM64) are on the [1.0.9 release](https://github.com/bbrainfuckk/qorx/releases/tag/v1.0.9).
 
 ```sh
-cargo install --git https://github.com/bbrainfuckk/qorx --tag v1.0.8 --locked qorx
+cargo install --git https://github.com/bbrainfuckk/qorx --tag v1.0.9 --locked qorx
 qorx --version
 ```
 
@@ -30,13 +30,13 @@ cargo build --release
 Release automation builds these platform assets:
 
 ```text
-qorx-v1.0.8-windows-x64.zip
-qorx-v1.0.8-windows-arm64.zip
-qorx-v1.0.8-linux-x64.tar.gz
-qorx-v1.0.8-linux-x64-static.tar.gz
-qorx-v1.0.8-linux-arm64.tar.gz
-qorx-v1.0.8-macos-x64.tar.gz
-qorx-v1.0.8-macos-arm64.tar.gz
+qorx-v1.0.9-windows-x64.zip
+qorx-v1.0.9-windows-arm64.zip
+qorx-v1.0.9-linux-x64.tar.gz
+qorx-v1.0.9-linux-x64-static.tar.gz
+qorx-v1.0.9-linux-arm64.tar.gz
+qorx-v1.0.9-macos-x64.tar.gz
+qorx-v1.0.9-macos-arm64.tar.gz
 ```
 
 When those assets exist, extract the archive and put the directory containing
@@ -47,7 +47,7 @@ sandbox; the `linux-x64` build uses the normal GNU libc target.
 ## Package Managers
 
 Each registry is current only when its public package page shows
-`1.0.8`. Until then, use the source install above. Older registry packages
+`1.0.9`. Until then, use the source install above. Older registry packages
 may still point at a previous public line.
 
 Release assets can also be installed directly before a central registry accepts

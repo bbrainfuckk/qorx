@@ -1,8 +1,8 @@
 # Maintainer: Marvin Sarreal Villanueva <marvin@idra-ai.com>
 pkgname=qorx
-pkgver=1.0.8
+pkgver=1.0.9
 pkgrel=1
-_cratever=1.0.8
+_cratever=1.0.9
 pkgdesc="Qorx programming language, compiler, and local runtime"
 arch=("x86_64" "aarch64")
 url="https://github.com/bbrainfuckk/qorx"

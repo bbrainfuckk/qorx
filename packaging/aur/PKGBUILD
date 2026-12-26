@@ -1,6 +1,6 @@
 # Maintainer: Marvin Sarreal Villanueva <marvin@idra-ai.com>
 pkgname=qorx
-pkgver=1.0.8
+pkgver=1.0.9
 pkgrel=1
 pkgdesc="Qorx agnostic language and runtime for local context resolution"
 arch=('x86_64' 'aarch64')

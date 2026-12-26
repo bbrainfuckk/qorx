@@ -392,7 +392,7 @@ fn account_from_connect(params: AccountConnectParams) -> LocalAccountBridge {
         monthly_call_limit: params.monthly_call_limit,
         email_verified: params.email_verified,
         connected_from: clean_account_text(params.connected_from, 160)
-            .or_else(|| Some("qorx.orin.work".to_string())),
+            .or_else(|| Some("qorx.idra-ai.com".to_string())),
         connected_at_utc: Some(
             chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
         ),
@@ -2152,9 +2152,10 @@ mod monitor_tests {
         assert!(html.contains("qorx man"));
         assert!(html.contains("qorx integrate status"));
         assert!(html.contains("qorx atlas export"));
-        assert!(html.contains("Qorx CLI, version 1.0.8"));
+        assert!(html.contains("Qorx CLI, version 1.0.9"));
         assert!(html.contains("platformTiles"));
-        assert!(html.contains("https://qorx.orin.work/dashboard#account"));
+        assert!(html.contains("https://qorx.idra-ai.com/dashboard#account"));
+        assert!(!html.contains("orin.work"));
         assert!(html.contains("Google Login"));
         assert!(html.contains("No cloud account connected."));
         assert!(html.contains("Turn on MCP + hooks"));

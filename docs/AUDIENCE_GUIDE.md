@@ -76,7 +76,7 @@ Read next:
 - [Metrics](METRICS.md)
 - [Live benchmark](benchmarks/live.md)
 - [Trials](TRIALS.md)
-- [Enterprise AI spend calculator](https://qorx.orin.work/#enterprise-calculator)
+- [AI spend calculator](https://qorx.idra-ai.com/#calculator)
 
 ## I Review Code Or Operations
 

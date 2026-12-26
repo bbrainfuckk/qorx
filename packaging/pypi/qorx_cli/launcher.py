@@ -5,8 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "1.0.8"
-QORX_TAG = "v1.0.8"
+VERSION = "1.0.9"
+QORX_TAG = "v1.0.9"
 REPO = "https://github.com/bbrainfuckk/qorx"
 
 

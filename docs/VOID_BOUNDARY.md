@@ -27,7 +27,7 @@ It is not the proprietary Qorx Void product implementation.
 ## Current line
 
 ```text
-1.0.8
+1.0.9
 ```
 
 The README lists [what is free and what Void adds](../README.md#qorx-void).

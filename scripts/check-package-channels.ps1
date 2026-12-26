@@ -97,7 +97,7 @@ foreach ($relative in @("packaging\README.md", "packaging\npm\README.md", "packa
 
 $publish = Text ".github\workflows\publish-registries.yml"
 Require "registry workflow" $publish 'CARGO_REGISTRY_TOKEN' "missing crates.io publishing"
-Require "registry workflow" $publish 'NPM_TOKEN' "missing npm publishing"
+Require "registry workflow" $publish 'npm publish --access public' "missing npm publishing"
 Require "registry workflow" $publish 'id-token:\s*write' "missing PyPI trusted publishing"
 
 $result = [ordered]@{

@@ -12,7 +12,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = "1.0.8"
+VERSION = "1.0.9"
 TAG = f"v{VERSION}"
 REPO = "https://github.com/bbrainfuckk/qorx"
 

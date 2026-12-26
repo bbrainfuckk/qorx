@@ -949,7 +949,7 @@ h1,h2,h3,.big-number,.wordmark{
     <div class="top-claim" id="heroTitle">Nothing leaves until Void chooses the useful lines.</div>
     <div class="top-actions">
       <a class="button" href="/stats">Data</a>
-      <a class="button" href="https://qorx.orin.work/dashboard#account" target="_blank" rel="noopener">Google Login</a>
+      <a class="button" href="https://qorx.idra-ai.com/dashboard#account" target="_blank" rel="noopener">Google Login</a>
       <button id="settingsButton" type="button">Preferences</button>
       <button id="theme" type="button">Dark</button>
     </div>
@@ -988,10 +988,10 @@ h1,h2,h3,.big-number,.wordmark{
     <div class="integration-bar account-bar">
       <div>
         <b id="accountMode">No cloud account connected.</b>
-        <div class="runtime" id="accountDetail">Sign in on qorx.orin.work, then connect this computer from the dashboard.</div>
+        <div class="runtime" id="accountDetail">Qorx works here without an account. To see yours, sign in on qorx.idra-ai.com.</div>
       </div>
       <div class="switches">
-        <a class="button" id="cloudLogin" href="https://qorx.orin.work/dashboard#account" target="_blank" rel="noopener">Google Login</a>
+        <a class="button" id="cloudLogin" href="https://qorx.idra-ai.com/dashboard#account" target="_blank" rel="noopener">Google Login</a>
         <button id="accountDisconnect" type="button" hidden>Disconnect</button>
       </div>
     </div>
@@ -1130,7 +1130,7 @@ h1,h2,h3,.big-number,.wordmark{
       <div>
         <h2 id="docsTitle">Docs</h2>
       </div>
-      <p class="section-copy">Qorx CLI, version 1.0.8, in plain language: what stays local, how agents connect, which commands matter, and how to prove the result.</p>
+      <p class="section-copy">Qorx CLI, version 1.0.9, in plain language: what stays local, how agents connect, which commands matter, and how to prove the result.</p>
     </div>
     <div class="docs-grid">
       <div class="docs-card">
@@ -1343,7 +1343,7 @@ function renderAccountStatus(account){
   const plan=account?.plan?String(account.plan).replace(/[-_]/g," "):"Developer";
   const prefix=account?.apiKeyPrefix?` · ${account.apiKeyPrefix}`:"";
   setText("accountMode",connected?`${name} connected`:"No cloud account connected.");
-  setText("accountDetail",connected?`${plan}${prefix}`:"Sign in on qorx.orin.work, then connect this computer from the dashboard.");
+  setText("accountDetail",connected?`${plan}${prefix}`:"Qorx works here without an account. To see yours, sign in on qorx.idra-ai.com.");
   $("accountDisconnect").hidden=!connected;
 }
 async function loadAccountStatus(){
